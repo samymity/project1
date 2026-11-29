@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes and Chefs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: a restaurant kitchen. Skill = recipe card, Agent = chef, shared file = one cooking pot. */
+:root{
+  --bg:#fbf6ee;--card:#fffdf8;--ink:#2b1d12;--soft:#6e5a48;--line:#e8dcc8;
+  --rec:#c2410c;--recbg:#fff1e6;--chef:#1d4ed8;--chefbg:#e8eeff;--ok:#15803d;--okbg:#e7f6ec;--bad:#b91c1c;--badbg:#fdecec;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17120d;--card:#221a13;--ink:#f6ecdf;--soft:#c9b7a2;--line:#3b2f24;
+  --rec:#fb923c;--recbg:#3a2213;--chef:#93b4ff;--chefbg:#1a2442;--ok:#6ee09a;--okbg:#143022;--bad:#ff8f8f;--badbg:#3a1717;
+}}
+:root[data-theme="dark"]{
+  --bg:#17120d;--card:#221a13;--ink:#f6ecdf;--soft:#c9b7a2;--line:#3b2f24;
+  --rec:#fb923c;--recbg:#3a2213;--chef:#93b4ff;--chefbg:#1a2442;--ok:#6ee09a;--okbg:#143022;--bad:#ff8f8f;--badbg:#3a1717;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.25;margin:0 0 .4em}
+h1{font-size:clamp(1.8rem,5vw,2.6rem)}
+h2{font-size:1.35rem;margin-top:2.2em}
+p{margin:0 0 1em}
+.lede{color:var(--soft);font-size:1.1rem;max-width:60ch}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card.rec{border-top:5px solid var(--rec)}
+.card.chef{border-top:5px solid var(--chef)}
+.tag{display:inline-block;font:600 .8rem Lexend,sans-serif;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.rec .tag{background:var(--recbg);color:var(--rec)}
+.chef .tag{background:var(--chefbg);color:var(--chef)}
+ul{margin:0;padding-left:1.2em}
+li{margin:.25em 0}
+code{font:.92em ui-monospace,Menlo,monospace;background:var(--recbg);padding:1px 6px;border-radius:5px}
+.map{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.map th,.map td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.map th{font:600 .85rem Lexend,sans-serif;color:var(--soft);background:var(--bg)}
+.map tr:last-child td{border-bottom:0}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.diagram svg{display:block;width:100%;height:auto}
+.fixes{counter-reset:f;list-style:none;padding:0;display:grid;gap:10px}
+.fixes li{counter-increment:f;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:10px 14px 10px 48px;position:relative}
+.fixes li::before{content:counter(f);position:absolute;left:14px;top:10px;font:700 1rem Lexend,sans-serif;color:var(--ok)}
+.warn{background:var(--badbg);border:1px solid var(--bad);border-radius:12px;padding:14px 18px;margin-top:12px}
+.warn strong{color:var(--bad)}
+.rule{margin-top:2.4em;background:var(--okbg);border:2px solid var(--ok);border-radius:14px;padding:18px 20px;font:600 1.15rem/1.5 Lexend,sans-serif;text-align:center}
+.back{display:inline-block;margin-top:28px;color:var(--chef)}
+@media (max-width:520px){.map th:nth-child(3),.map td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Skill = Recipe. Agent = Chef.</h1>
+  <p class="lede">Think of Claude like a restaurant kitchen. A recipe card on its own never cooks anything. A chef reads the recipe and does the cooking.</p>
+
+  <div class="pair">
+    <section class="card rec">
+      <span class="tag">Skill · Recipe</span>
+      <h3>What to do, and how</h3>
+      <ul>
+        <li>A <code>SKILL.md</code> file holds only instructions and knowledge.</li>
+        <li>It never runs by itself.</li>
+        <li>One recipe can be used by many chefs.</li>
+      </ul>
+    </section>
+    <section class="card chef">
+      <span class="tag">Agent · Chef</span>
+      <h3>Who does the work</h3>
+      <ul>
+        <li>Has its own memory (context), tools and model.</li>
+        <li>Actually runs the steps.</li>
+        <li>One chef can follow many recipes.</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2>Loading a skill doesn't hire a new chef</h2>
+  <p>When the main agent loads a skill, the <em>same</em> chef just picks up a new recipe card and follows it. No new agent is created.</p>
+  <p>A skill only becomes "its own agent" when you wrap it in a dedicated <strong>subagent</strong> (or a skill that runs in a forked context). That is like hiring a second chef and handing them the recipe.</p>
+
+  <table class="map">
+    <thead><tr><th>Term</th><th>Kitchen</th><th>Java / Spring Boot</th></tr></thead>
+    <tbody>
+      <tr><td>Skill</td><td>Recipe card</td><td>Strategy class</td></tr>
+      <tr><td>Agent</td><td>Chef</td><td>Thread that runs the strategy</td></tr>
+      <tr><td>Subagent</td><td>A second chef you hire</td><td>A new worker thread</td></tr>
+      <tr><td>Context</td><td>The chef's own memory of the order</td><td>Thread-local state</td></tr>
+      <tr><td>Shared file</td><td>One cooking pot</td><td>Shared object with no lock</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Two chefs, one pot: the file clash</h2>
+  <p>Skills in the main agent run one after another, so nothing clashes. But two subagents running <strong>in parallel</strong> on the same file are two chefs seasoning one pot at the same time.</p>
+
+  <div class="diagram" role="img" aria-label="Two chefs read the same file, both write, and the last write silently wins">
+    <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" font-family="Atkinson Hyperlegible, system-ui, sans-serif" font-size="14">
+      <rect x="20" y="20" width="150" height="50" rx="10" fill="var(--chefbg)" stroke="var(--chef)"/>
+      <text x="95" y="50" text-anchor="middle" fill="var(--ink)">Chef A (agent 1)</text>
+      <rect x="20" y="140" width="150" height="50" rx="10" fill="var(--chefbg)" stroke="var(--chef)"/>
+      <text x="95" y="170" text-anchor="middle" fill="var(--ink)">Chef B (agent 2)</text>
+      <rect x="250" y="80" width="140" height="50" rx="10" fill="var(--recbg)" stroke="var(--rec)"/>
+      <text x="320" y="110" text-anchor="middle" fill="var(--ink)">notes.md (pot)</text>
+      <line x1="170" y1="45" x2="250" y2="95" stroke="var(--soft)" stroke-width="2"/>
+      <line x1="170" y1="165" x2="250" y2="115" stroke="var(--soft)" stroke-width="2"/>
+      <text x="205" y="58" fill="var(--soft)" font-size="12">read, write</text>
+      <text x="190" y="160" fill="var(--soft)" font-size="12">read, write</text>
+      <line x1="390" y1="105" x2="450" y2="105" stroke="var(--bad)" stroke-width="2"/>
+      <rect x="450" y="70" width="170" height="70" rx="10" fill="var(--badbg)" stroke="var(--bad)"/>
+      <text x="535" y="100" text-anchor="middle" fill="var(--bad)" font-weight="700">Last write wins</text>
+      <text x="535" y="122" text-anchor="middle" fill="var(--ink)" font-size="12">A's changes silently lost</text>
+    </svg>
+  </div>
+
+  <div class="warn"><strong>Race condition:</strong> both agents read the same file, both write, and the last write wins without any error. It's the same bug as Spring Boot threads changing a shared object with no lock.</div>
+
+  <h2>How to keep the kitchen safe</h2>
+  <ol class="fixes">
+    <li><strong>Separate pots:</strong> give each agent its own files.</li>
+    <li><strong>Separate kitchens:</strong> use a git worktree per agent, then merge.</li>
+    <li><strong>Many tasters, one cook:</strong> run as many readers in parallel as you like, but only one writer (the orchestrator).</li>
+    <li><strong>Plate, then combine:</strong> each agent writes its own output file and the orchestrator merges them.</li>
+    <li><strong>House rules for the pot:</strong> make shared files append-only, use a lock file, or use SQLite.</li>
+    <li><strong>Take turns:</strong> run dependent tasks one after another.</li>
+  </ol>
+
+  <div class="rule">Skill = what and how. Agent = who does it, and in which context.</div>
+
+  <a class="back" href="a.html">← Spelling Bee Practice</a>
+</main>
+</body>
+</html>
