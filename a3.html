@@ -190,7 +190,7 @@ for(const o of W){const ps=R[o.w];if(!ps)continue;for(const [k] of ps){if(k[0]==
 
 /* ---------- saved progress ---------- */
 const KEY='beeAcademy.v1';
-const blank=()=>({w:{},u:{},xp:0,streak:{last:'',days:0},best:0,set:{voice:'',rate:0.85,sfx:true,unlockAll:false},answers:0,right:0});
+const blank=()=>({w:{},u:{},xp:0,streak:{last:'',days:0},best:0,set:{voice:'',rate:0.85,sfx:true},answers:0,right:0});
 let S=blank();
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(blank(),j,{set:Object.assign(blank().set,j.set||{})})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -198,7 +198,6 @@ const ws=n=>S.w[n]||(S.w[n]={c:0,m:0,r:0,f:false,seen:false});
 const isFlag=n=>!!(S.w[n]&&S.w[n].f);
 const status=n=>{const s=S.w[n];if(!s)return'new';if(s.r>=2)return'mastered';return(s.seen||s.c||s.m)?'learning':'new'};
 const stars=id=>S.u[id]||0;
-const unlocked=(li,ui)=>S.set.unlockAll||ui===0||stars(li+'-'+(ui-1))>=1;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function bumpStreak(){
   const t=today();if(S.streak.last===t)return;
@@ -287,14 +286,14 @@ function vLevels(){
     h+=`<section class="level card"><div class="lvhead"><div class="lvnum">${li+1}</div><div style="flex:1"><h2 style="font-size:1.15rem">Level ${li+1} · ${L.name}</h2><div class="muted small">${L.sub} · ${st.m} mastered</div></div></div>
     <div class="bar"><i class="m" style="width:${st.m/st.t*100}%"></i><i class="l" style="width:${st.l/st.t*100}%"></i></div>
     <div class="units">`+UNITS[li].map((u,ui)=>{
-      const id=li+'-'+ui,s=stars(id),ok=unlocked(li,ui),isNext=ok&&!s;
-      return `<button class="unit ${s?'done':''} ${isNext&&(ui===0||stars(li+'-'+(ui-1)))?'next':''}" data-act="unit" data-li="${li}" data-ui="${ui}" ${ok?'':'disabled'} aria-label="Unit ${ui+1}${ok?', '+s+' of 3 stars':', locked'}">${ok?ui+1:'🔒'}<span class="st">${ok?'★'.repeat(s)+'☆'.repeat(3-s):''}</span></button>`}).join('')+`</div></section>`;
+      const id=li+'-'+ui,s=stars(id),[nl,nu]=nextUnit(),isNext=nl===li&&nu===ui;
+      return `<button class="unit ${s?'done':''} ${isNext?'next':''}" data-act="unit" data-li="${li}" data-ui="${ui}" aria-label="Unit ${ui+1}, ${s} of 3 stars">${ui+1}<span class="st">${'★'.repeat(s)+'☆'.repeat(3-s)}</span></button>`}).join('')+`</div></section>`;
   });
-  h+=`<p class="muted small">Pass a unit's spelling test with 6 of 10 right to earn a star and open the next unit.</p>
+  h+=`<p class="muted small">Every unit is open. Start anywhere! Spell 6 of 10 right for 1 star, 8 for 2 stars, 10 for 3 stars.</p>
   <div class="links">Also: <a href="a.html">Spelling Bee Practice</a> · <a href="a2.html">Printable study list</a></div>`;
   return h;
 }
-function nextUnit(){for(let li=0;li<3;li++)for(let ui=0;ui<UNITS[li].length;ui++)if(unlocked(li,ui)&&!stars(li+'-'+ui))return[li,ui];return[0,0]}
+function nextUnit(){for(let li=0;li<3;li++)for(let ui=0;ui<UNITS[li].length;ui++)if(!stars(li+'-'+ui))return[li,ui];return[0,0]}
 
 /* ---------- Unit view ---------- */
 function vUnit(){
@@ -407,14 +406,14 @@ function vResult(){
   let head;
   if(v.mode==='unit'){
     head=`<div class="stars pop" aria-label="${v.st} of 3 stars">${'★'.repeat(v.st)}<span class="off">${'★'.repeat(3-v.st)}</span></div>
-    <h2>${v.st===3?'Perfect unit!':v.st?'Unit passed!':'Almost there!'}</h2><p class="muted">${v.right} of ${v.res.length} right${v.st?'':' · get 6 to pass'}</p>`;
+    <h2>${v.st===3?'Perfect unit!':v.st?'Unit passed!':'Almost there!'}</h2><p class="muted">${v.right} of ${v.res.length} right${v.st?'':' · get 6 for a star'}</p>`;
   }else head=`<div style="font-size:3rem">${miss.length?'💪':'🎉'}</div><h2>${v.right} of ${v.res.length} right</h2><p class="muted">${v.mode==='flag'?'Words you spelled right were unflagged.':''}</p>`;
   const [nl,nu]=v.mode==='unit'?nxt(v.li,v.ui):[null,null];
   return `<div class="card wordcard">${head}
   ${miss.length?`<h3 style="font-size:1rem;margin-top:10px">Words to review (flagged 🚩)</h3><div class="list" style="text-align:left">${miss.map(r=>wordRow(r.n)).join('')}</div>`:''}
   <div class="row" style="justify-content:center;margin-top:18px">
     <button class="btn" data-act="retry">↻ Try again</button>
-    ${v.mode==='unit'&&v.st&&nl!==null?`<button class="btn pri" data-act="gounit" data-li="${nl}" data-ui="${nu}">Next unit →</button>`:''}
+    ${v.mode==='unit'&&nl!==null?`<button class="btn pri" data-act="gounit" data-li="${nl}" data-ui="${nu}">Next unit →</button>`:''}
     ${miss.length?'<button class="btn" data-act="tabflag">🚩 Practice flagged</button>':''}
     <button class="btn ghost" data-act="tab">${tab==='flag'?'Back to flagged':'Back to levels'}</button>
   </div></div>`;
@@ -509,7 +508,7 @@ function vProg(){
   <div class="card" style="margin-top:16px"><h3 style="font-size:1.05rem;margin-bottom:10px">Sound & settings</h3>
     ${hasTTS?`<label class="small muted" for="voiceSel">English voice</label><select id="voiceSel">${voices.length?voices.map(v=>`<option value="${esc(v.name)}" ${pickVoice()&&pickVoice().name===v.name?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option>Default English voice</option>'}</select>
     <div class="row" style="margin-top:10px"><label class="small muted" for="rateSel">Speed</label><input type="range" id="rateSel" min="0.5" max="1.2" step="0.05" value="${S.set.rate}" style="flex:1"><span id="rateVal" class="small">${S.set.rate}×</span><button class="btn" data-act="testvoice">🔊 Test</button></div>`:'<p class="muted">This browser has no speech voice. Try Chrome, Safari or Edge.</p>'}
-    <div class="row" style="margin-top:12px"><button class="btn" data-act="sfx" aria-pressed="${S.set.sfx}">🔔 Sound effects</button><button class="btn" data-act="unlockall" aria-pressed="${S.set.unlockAll}">🔓 Unlock all units</button></div>
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="sfx" aria-pressed="${S.set.sfx}">🔔 Sound effects</button></div>
     <p class="muted small" style="margin-top:12px">Progress is saved in this browser on this device.</p>
     <button class="btn ghost" data-act="reset" style="color:var(--bad);border-color:var(--bad)">Reset all progress</button>
   </div>`;
@@ -550,7 +549,6 @@ document.addEventListener('click',e=>{
     case'rnext':view.i++;view.pick=null;render();break;
     case'clearflags':if(confirm('Remove every flag?')){Object.values(S.w).forEach(s=>s.f=false);save();render()}break;
     case'sfx':S.set.sfx=!S.set.sfx;save();render();sfx.ok();break;
-    case'unlockall':S.set.unlockAll=!S.set.unlockAll;save();render();break;
     case'testvoice':say('Spelling bee. Your word is: '+BY[1+Math.floor(Math.random()*150)].w);break;
     case'reset':if(confirm('Reset all progress, stars, XP and flags? This cannot be undone.')){S=blank();save();render();toast('Progress reset')}break;
   }
