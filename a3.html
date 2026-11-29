@@ -11,19 +11,19 @@
   --bg:#fff3c4;--card:#fffdf4;--ink:#3a2208;--soft:#7a5a2a;--line:#ecd590;--hon:#ffc83a;--honink:#3a2208;
   --act:#2343d4;--actink:#fff;--ok:#137a3e;--okbg:#e3f6e9;--bad:#c0261f;--badbg:#fde8e6;--flag:#d9480f;
   --pre:#7c3aed;--prebg:#f1e9ff;--root:#0e7490;--rootbg:#e0f5f9;--suf:#b45309;--sufbg:#fff0d6;--base:#57534e;--basebg:#f1efe9;
-  --lock:#cbb47a;--mark:#ffe08a;--shadow:0 2px 0 var(--line);
+  --lock:#cbb47a;--mark:#ffe08a;--c1:#e8590c;--c2:#1c7ed6;--c3:#7048e8;--c4:#0ca678;--c5:#d6336c;--c6:#e8a200;--c7:#0b7285;--c8:#868e96;--shadow:0 2px 0 var(--line);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1d1407;--card:#2b1f0d;--ink:#fff0cc;--soft:#d9bf8c;--line:#4a3717;--hon:#e0a82a;--honink:#1d1407;
   --act:#8ea6ff;--actink:#0d1440;--ok:#6fdc9a;--okbg:#123222;--bad:#ff8a80;--badbg:#3a1714;--flag:#ff9a5c;
   --pre:#c4a5ff;--prebg:#2e2148;--root:#67d7ec;--rootbg:#0f3039;--suf:#ffbe6b;--sufbg:#3b2a10;--base:#d6d3d1;--basebg:#33302c;
-  --lock:#6b5626;--mark:#6b4f12;
+  --lock:#6b5626;--mark:#6b4f12;--c1:#ff9d5c;--c2:#74b9ff;--c3:#b197fc;--c4:#63e6be;--c5:#f783ac;--c6:#ffd43b;--c7:#66d9e8;--c8:#ced4da;
 }}
 :root[data-theme="dark"]{
   --bg:#1d1407;--card:#2b1f0d;--ink:#fff0cc;--soft:#d9bf8c;--line:#4a3717;--hon:#e0a82a;--honink:#1d1407;
   --act:#8ea6ff;--actink:#0d1440;--ok:#6fdc9a;--okbg:#123222;--bad:#ff8a80;--badbg:#3a1714;--flag:#ff9a5c;
   --pre:#c4a5ff;--prebg:#2e2148;--root:#67d7ec;--rootbg:#0f3039;--suf:#ffbe6b;--sufbg:#3b2a10;--base:#d6d3d1;--basebg:#33302c;
-  --lock:#6b5626;--mark:#6b4f12;
+  --lock:#6b5626;--mark:#6b4f12;--c1:#ff9d5c;--c2:#74b9ff;--c3:#b197fc;--c4:#63e6be;--c5:#f783ac;--c6:#ffd43b;--c7:#66d9e8;--c8:#ced4da;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -37,7 +37,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px so
 .logo svg{flex:none}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);font:600 .85rem Lexend,sans-serif;white-space:nowrap}
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:2px solid var(--line);display:flex;justify-content:center}
-nav.tabs .in{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:760px}
+nav.tabs .in{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:760px}
 nav.tabs button{background:none;border:0;padding:8px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 .78rem Lexend,sans-serif;color:var(--soft);min-height:60px;position:relative}
 nav.tabs button[aria-current=page]{color:var(--act)}
 nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--act)}
@@ -155,6 +155,18 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .story p{margin:.3em 0 .6em}
 textarea{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;padding:10px;margin-top:8px}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.donut{display:block;width:100%;max-width:400px;margin:0 auto;height:auto;touch-action:manipulation}
+.donut path[data-act]{cursor:pointer;transition:opacity .15s}
+.donut path[data-act]:focus{outline:none;stroke:var(--ink);stroke-width:2.5}
+.dot{width:14px;height:14px;border-radius:4px;flex:none;display:inline-block}
+.patbox{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--bg);border:2px solid var(--line);text-align:left}
+.patbox .letters{font-size:1.5rem;margin:2px 0 8px}
+.pattag{display:inline-flex;align-items:center;gap:6px;border:2px solid;border-radius:99px;padding:3px 10px;font:600 .82rem Lexend,sans-serif;background:var(--card);min-height:32px;color:var(--ink)}
+.famhead{display:flex;align-items:center;gap:8px;margin:18px 0 8px}
+.prow{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:10px 12px;text-align:left;min-height:52px}
+.prow .grow{flex:1}
+.mini{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}.mini i{display:block;height:100%;background:var(--ok)}
+.spd{font:800 2.4rem Lexend,sans-serif}
 .rowbtn{flex:1;background:none;border:0;text-align:left;padding:0}
 @media (max-width:420px){.units{gap:7px}.unit{font-size:.9rem;border-width:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -171,6 +183,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 
 <nav class="tabs" aria-label="Sections"><div class="in">
   <button data-tab="learn"><span class="ic" aria-hidden="true">🗺️</span>Levels</button>
+  <button data-tab="pat"><span class="ic" aria-hidden="true">🍩</span>Patterns</button>
   <button data-tab="roots"><span class="ic" aria-hidden="true">🧭</span>Groups</button>
   <button data-tab="flag"><span class="ic" aria-hidden="true">🚩</span>Flagged<span class="badge" id="flagBadge" hidden></span></button>
   <button data-tab="prog"><span class="ic" aria-hidden="true">📈</span>Progress</button>
@@ -245,6 +258,7 @@ function hlRoot(o,key){
 }
 const story=n=>S.story&&S.story[n];
 function groupInfo(g){
+  if(g.kind==='pat'){const q=PATK[g.k],F=FAMK[q.f];return{title:q.name,ic:F.ic,clue:q.rule,ns:MEM[q.k],note:()=>'',hl:n=>hlPat(BY[n],q),col:F.col}}
   if(g.kind==='lang'){const m=LMETA[g.k];return{title:m.name,ic:m.ic,clue:m.clue,ns:W.filter(o=>langOf(o).c===g.k).map(o=>o.n),note:n=>langOf(BY[n]).note,hl:n=>esc(BY[n].w)}}
   if(g.kind==='trap'){const t=TRAPS.find(x=>x.k===g.k);return{title:t.name,ic:t.ic,clue:t.tip,ns:W.filter(o=>trapHas(t,o)).map(o=>o.n),note:n=>t.list?SILENT[BY[n].w][1]:'',hl:n=>hlWord(BY[n],t)}}
   if(g.kind==='root'){const [l,m,k,orig]=P[g.k];return{title:l,ic:'🌱',clue:k+' meaning “'+m+'”, from '+orig,ns:ROOTIX[g.k]||[],note:()=>'',hl:n=>hlRoot(BY[n],g.k)}}
@@ -260,6 +274,83 @@ function editStory(n){const o=BY[n];$('dlgBody').innerHTML=`<div class="row" sty
   <label class="sr" for="storyTxt">Your story</label><textarea id="storyTxt" rows="4" maxlength="300">${esc(story(n)||'')}</textarea>
   <div class="row" style="margin-top:10px;justify-content:flex-end">${story(n)?`<button class="btn ghost" data-act="delstory" data-n="${n}">Delete</button>`:''}<button class="btn pri" data-act="savestory" data-n="${n}">Save story</button></div>`;
   if(!$('dlg').open)$('dlg').showModal();setTimeout(()=>$('storyTxt').focus(),50)}
+
+/* ---------- spelling patterns ---------- */
+const FAM=[
+ {k:'names',name:'Names & places',ic:'📍',col:'var(--c1)'},
+ {k:'foreign',name:'Borrowed words',ic:'🌍',col:'var(--c2)'},
+ {k:'greek',name:'Greek spellings',ic:'🏛️',col:'var(--c3)'},
+ {k:'end',name:'Word endings',ic:'🔚',col:'var(--c4)'},
+ {k:'pre',name:'Prefixes',ic:'🧩',col:'var(--c5)'},
+ {k:'dbl',name:'Double letters',ic:'👯',col:'var(--c6)'},
+ {k:'base',name:'Word + ending',ic:'➕',col:'var(--c7)'},
+ {k:'sound',name:'Sound it out',ic:'🔤',col:'var(--c8)'}];
+const FAMK={};FAM.forEach(f=>FAMK[f.k]=f);
+const lc=o=>langOf(o).c;
+const firstPre=o=>{const r=R[o.w];return r&&r.length>1&&P[r[0][0]]&&P[r[0][0]][2]==='prefix'?r[0]:null};
+const preIs=(o,keys)=>{const f=firstPre(o);return !!f&&keys.includes(f[0])};
+const WLOW=new Set(W.map(o=>o.w.toLowerCase()));
+function wholePre(o){const r=R[o.w];if(!firstPre(o))return false;let i=0;while(i<r.length&&P[r[i][0]]&&P[r[i][0]][2]==='prefix')i++;if(i<r.length&&r[i][0][0]==='=')return true;const f=r[0][1].replace(/-/g,'');return WLOW.has(o.w.slice(f.length).toLowerCase())}
+const hasBase=o=>(R[o.w]||[]).some(p=>p[0][0]==='=');
+const FR=/(ade|age|oir|esse|ess|ine|ite|ier|iche|aise|eted)$|é|vous|cul-/;
+const LAT=/(ity|ive|ize|ise|ate|ary|ory|ery|isms?|ists?|ic|al|ial|ments?|ure|ium|ia|or|ar|ude)$/;
+const CHK=['arachnid','psychological','echolocation','chitinous','trichobothria'];
+const PATS=[
+ {k:'cap',pr:10,f:'names',name:'Capital letters',rule:'Names of people, places, languages and months start with a capital letter. Ask where the name comes from.',m:o=>/^[A-Z]/.test(o.w)||lc(o)==='N',hl:/^[A-Z]/g},
+ {k:'it',pr:20,f:'foreign',name:'Italian',rule:'Italian words love double consonants (cc, zz, tt, ll) and end in -o, -a or -i.',m:o=>lc(o)==='I',hl:/([bcdfglmnprstvz])\1|[aio]$/g},
+ {k:'fr',pr:21,f:'foreign',name:'French-style',rule:'French spellings: -age, -ade, -oir, -esse, -ine, -ier, -iche, -aise, é, and silent endings.',m:o=>lc(o)==='F'&&FR.test(o.w),hl:new RegExp(FR.source,'g')},
+ {k:'de',pr:22,f:'foreign',name:'German',rule:'German spellings: sch says “sh”, ei and ie, w can sound like “v”; words glue together.',m:o=>lc(o)==='D',hl:/sch|ei|ie|hund|wurst|roman/gi},
+ {k:'es',pr:23,f:'foreign',name:'Spanish & Portuguese',rule:'ñ says “ny”, ll, endings -illa, -ino, -a and -o.',m:o=>lc(o)==='S',hl:/ñ|ll|illa|ino|[ao]s?$/g},
+ {k:'oth',pr:56,f:'foreign',name:'Other languages',rule:'Borrowed from Russian, Japanese, Chinese, Malay, African and other languages. Learn the sound and its story.',m:o=>lc(o)==='O',hl:null},
+ {k:'ph',pr:30,f:'greek',name:'ph says “f”',rule:'In Greek words the “f” sound is spelled ph: phantom, sphere.',m:o=>/ph/i.test(o.w),hl:/ph/gi},
+ {k:'chk',pr:31,f:'greek',name:'ch says “k”',rule:'In Greek words the “k” sound is often spelled ch: echo, arachnid.',m:o=>CHK.includes(o.w),hl:/ch/gi},
+ {k:'y',pr:35,f:'greek',name:'y inside the word',rule:'Greek words use y for the “i” sound inside the word: hypo-, psych-, glyc-, sym-.',m:o=>lc(o)==='G'&&/\By\B/i.test(o.w),hl:/\By\B/gi},
+ {k:'gpart',pr:55,f:'greek',name:'Greek building blocks',rule:'Science words snap together Greek parts: hypo-, thermo-, bio-, neuro-, hemi-, endo-, -logy, -meter.',m:o=>lc(o)==='G'&&(R[o.w]||[]).some(([k])=>P[k]&&/Greek/.test(P[k][3])&&P[k][2]!=='suffix'),hl:'greekparts'},
+ {k:'gx',pr:66,f:'greek',name:'Other Greek words',rule:'Greek words that don’t fit a rule above. Ask for the language of origin and think “Greek”.',m:o=>lc(o)==='G',hl:null,only:true},
+ {k:'tion',pr:50,f:'end',name:'-tion / -sion / -cian',rule:'All say “shun”. -tion is most common; -sion often follows l, n, r or s.',m:o=>/(t|s|c)ions?$/.test(o.w),hl:/(t|s|c)ions?$/g},
+ {k:'ous',pr:51,f:'end',name:'-ous',rule:'-ous means “full of”. Listen for the i or u before it: -ious, -uous.',m:o=>/ous$/.test(o.w)&&!/vous$/.test(o.w),hl:/[iu]?ous$/g},
+ {k:'ance',pr:52,f:'end',name:'-ance / -ence, -ant / -ent',rule:'The vowel before the ending is the usual mistake. Link to a cousin: persistent → persistence.',m:o=>/(an|en)(t|ces?|cy)$/.test(o.w)&&!/ment$/.test(o.w)&&o.w.length>5,hl:/(an|en)(t|ces?|cy)$/g},
+ {k:'ly',pr:53,f:'end',name:'-ly / -ally',rule:'Add -ly to the whole word. Words ending in -ic add -ally: diplomatic → diplomatically.',m:o=>/ly$/.test(o.w)&&o.w.length>5,hl:/(ally|ily|ly)$/g},
+ {k:'ible',pr:54,f:'end',name:'-ible / -able',rule:'-able often follows a whole word; -ible often follows a Latin root.',m:o=>/[ia]ble$/.test(o.w)&&o.w.length>7,hl:/[ia]ble$/g},
+ {k:'lat',pr:58,f:'end',name:'More Latin & Greek endings',rule:'-ity, -ive, -ize, -ate, -ary, -ory, -ism, -ist, -ic, -al, -ment, -or: learn each ending as one chunk.',m:o=>LAT.test(o.w)&&o.w.length>=7,hl:new RegExp(LAT.source,'g')},
+ {k:'dis',pr:40,f:'pre',name:'dis- + whole word',rule:'Add dis- to the whole word. dis + appoint = disappoint: one s, two p’s.',m:o=>wholePre(o)&&preIs(o,['dis-']),hl:'prefix'},
+ {k:'not',pr:41,f:'pre',name:'un- / in- / ir- + whole word',rule:'Add the “not” prefix to the whole word: un + conscious, ir + relevant (two r’s), in + animate.',m:o=>wholePre(o)&&preIs(o,['un-','in-not','a-not']),hl:'prefix'},
+ {k:'re',pr:42,f:'pre',name:'re- + whole word',rule:'re- means “again” or “back”. Keep the whole word: re + instate, re + turn.',m:o=>wholePre(o)&&preIs(o,['re-']),hl:'prefix'},
+ {k:'owhole',pr:43,f:'pre',name:'Other prefix + whole word',rule:'em-, be-, in-, a-, mono-, penta-: keep the whole word after the prefix. em + bank + ment.',m:o=>wholePre(o)&&!preIs(o,['dis-','un-','in-not','a-not','re-']),hl:'prefix'},
+ {k:'proot',pr:65,f:'pre',name:'Prefix + Latin root',rule:'pre-, pro-, con-, sub-, per-, ad-, de-, inter- before a root. con- becomes com- before m or p, and col- before l.',m:o=>!!firstPre(o)&&!wholePre(o),hl:'prefix'},
+ {k:'dvow',pr:70,f:'dbl',name:'ee / oo',rule:'Double vowels make one long sound: ee says “ee”, oo says “oo”.',m:o=>/ee|oo/.test(o.w),hl:/ee|oo/g},
+ {k:'dll',pr:71,f:'dbl',name:'ll',rule:'Double l: often after a short vowel (silly, yellow).',m:o=>/ll/.test(o.w),hl:/ll/g},
+ {k:'dss',pr:72,f:'dbl',name:'ss / ff',rule:'Double s or f, often after a short vowel or at a word join.',m:o=>/ss|ff/.test(o.w),hl:/ss|ff/g},
+ {k:'dx',pr:73,f:'dbl',name:'tt, pp, rr, nn and more',rule:'A short vowel before -le, -er, -y, -ow, -ed or -ing often doubles the next consonant: rabbit, puffy, hopped.',m:o=>/([a-z])\1/i.test(o.w),hl:/([a-z])\1/gi},
+ {k:'cmp',pr:80,f:'base',name:'Compound words',rule:'Two words glued together. Spell each word in full: foot + prints, pan + cake.',m:o=>(R[o.w]||[]).filter(p=>p[0][0]==='=').length>=2,hl:null},
+ {k:'pl',pr:81,f:'base',name:'Plurals',rule:'Add -s, or -es after s, x, ch, sh. Words ending in consonant + y change y to i: penny → pennies.',m:o=>/plural/.test(o.p),hl:/(ies|es|s)$/g},
+ {k:'eding',pr:82,f:'base',name:'-ed / -ing',rule:'Drop the silent e (hike → hiking). Double the last consonant after a short vowel (hop → hopped).',m:o=>/(ed|ing)$/.test(o.w)&&o.w.length>4,hl:/(ed|ing)$/g},
+ {k:'suf',pr:83,f:'base',name:'-er, -est, -y, -ness, -ful',rule:'Keep the whole base word, then add the ending: dark + ness, thirst + y.',m:o=>hasBase(o),hl:/(er|est|y|ness|ful|ish|le|age|ment)$/g},
+ {k:'sil',pr:90,f:'sound',name:'Silent letters',rule:'Letters you write but don’t say. Say the word “the spelling way” to remember them.',m:o=>!!SILENT[o.w],hl:'silent'},
+ {k:'ie',pr:91,f:'sound',name:'ie / ei',rule:'“i before e except after c”, but there are many exceptions. Learn these by sight.',m:o=>/ie|ei/.test(o.w),hl:/ie|ei/g},
+ {k:'mage',pr:92,f:'sound',name:'Magic e',rule:'A silent e at the end makes the vowel say its name: fin → fine, rod → rode.',m:o=>/[aeiou][bcdfgklmnprstvz]e$/.test(o.w),hl:/[aeiou][bcdfgklmnprstvz]e$/g},
+ {k:'vt',pr:93,f:'sound',name:'Vowel teams',rule:'Two letters make one vowel sound: ai, ea, oa, ou, ow, oi, ay, ew, au, ar, or, ur, ir, er.',m:o=>/ai|ay|ea|oa|ou|ow|oi|oy|ew|au|aw|ar|or|ur|ir|er/.test(o.w),hl:/ai|ay|ea|oa|ou|ow|oi|oy|ew|au|aw|ar|or|ur|ir|er/g},
+ {k:'plain',pr:99,f:'sound',name:'Say it, spell it',rule:'These follow their sounds closely. Say each sound slowly and write it down.',m:()=>true,hl:null,only:true}];
+const PATK={};PATS.forEach(p=>PATK[p.k]=p);
+const PRIM={},PRIMN={},MEM={};
+PATS.forEach(p=>{PRIMN[p.k]=[];MEM[p.k]=[]});
+const BYPR=PATS.slice().sort((a,b)=>a.pr-b.pr);
+for(const o of W){const p=BYPR.find(q=>q.m(o));PRIM[o.n]=p.k;PRIMN[p.k].push(o.n)}
+for(const p of PATS)MEM[p.k]=p.only?PRIMN[p.k].slice():W.filter(o=>p.m(o)).map(o=>o.n);
+const MEMS={};PATS.forEach(p=>MEMS[p.k]=new Set(MEM[p.k]));
+function hlRe(w,re){const r=new RegExp(re.source,re.flags.includes('g')?re.flags:re.flags+'g');let out='',last=0,m;
+  while((m=r.exec(w))){if(!m[0].length){r.lastIndex++;continue}out+=esc(w.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>';last=m.index+m[0].length}
+  return out+esc(w.slice(last))}
+function hlPat(o,p){
+  const w=o.w;
+  if(!p.hl)return esc(w);
+  if(p.hl==='silent')return hlWord(o,{list:true});
+  if(p.hl==='prefix'){const f=firstPre(o);if(!f)return esc(w);const l=f[1].replace(/-/g,'').length;return '<mark>'+esc(w.slice(0,l))+'</mark>'+esc(w.slice(l))}
+  if(p.hl==='greekparts'){const ks=(R[w]||[]).filter(([k])=>P[k]&&/Greek/.test(P[k][3])&&P[k][2]!=='suffix').map(x=>x[0]);
+    const lw=w.toLowerCase();let pos=0,out='',last=0;for(const [k,lab] of R[w]){const l=lab.replace(/-/g,'').toLowerCase(),i=lw.indexOf(l,pos);if(i<0)continue;if(ks.includes(k)){out+=esc(w.slice(last,i))+'<mark>'+esc(w.slice(i,i+l.length))+'</mark>';last=i+l.length}pos=i+l.length}
+    return out+esc(w.slice(last))}
+  return hlRe(w,p.hl);
+}
 
 /* ---------- saved progress ---------- */
 const KEY='beeAcademy.v1';
@@ -327,8 +418,8 @@ function partsHtml(o,open){
 
 /* ---------- navigation ---------- */
 let tab='learn',view=null; // view: {type:'unit'|'learn'|'test'|'result'|'rquiz', ...}
-function go(t){tab=t;view=null;render();window.scrollTo(0,0)}
-function open(v){view=v;render();window.scrollTo(0,0);$('app').focus({preventScroll:true})}
+function go(t){stopSpeed();tab=t;view=null;render();window.scrollTo(0,0)}
+function open(v){if(v.type!=='speed')stopSpeed();view=v;render();window.scrollTo(0,0);$('app').focus({preventScroll:true})}
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{if(hasTTS)speechSynthesis.cancel();go(b.dataset.tab)});
 function hud(){
   $('hXp').textContent=S.xp;$('hStreak').textContent=S.streak.days;
@@ -337,8 +428,8 @@ function hud(){
 }
 function render(){
   hud();const a=$('app');
-  if(view){a.innerHTML=({unit:vUnit,learn:vLearn,test:vTest,result:vResult,rquiz:vRquiz,group:vGroup})[view.type]();after();return}
-  a.innerHTML=({learn:vLevels,roots:vGroups,flag:vFlag,prog:vProg})[tab]();after();
+  if(view){a.innerHTML=({unit:vUnit,learn:vLearn,test:vTest,result:vResult,rquiz:vRquiz,group:vGroup,speed:vSpeed,speedres:vSpeedRes})[view.type]();after();return}
+  a.innerHTML=({learn:vLevels,pat:vPatterns,roots:vGroups,flag:vFlag,prog:vProg})[tab]();after();
 }
 function after(){
   const inp=$('ans');if(inp&&!view.done)setTimeout(()=>inp.focus(),50);
@@ -352,7 +443,7 @@ function levelStats(li){const ns=UNITS[li].flat();let m=0,l=0;for(const n of ns)
 function vLevels(){
   const r=rank();
   let h=`<div class="card" style="margin-bottom:20px"><div class="row" style="justify-content:space-between"><div><div class="muted small">Your rank</div><h2>${esc(r.name)}</h2></div>
-  <button class="btn pri" data-act="continue">▶ Continue</button></div>
+  <div class="row"><button class="btn pri" data-act="continue">▶ Continue</button><button class="btn" data-act="speed">⚡ Speed round</button></div></div>
   ${r.next?`<div class="bar" style="margin-top:12px" aria-label="Progress to ${esc(r.next[1])}"><i class="l" style="width:${Math.round((S.xp-r.from)/(r.next[0]-r.from)*100)}%"></i></div><div class="muted small" style="margin-top:4px">${r.next[0]-S.xp} XP to ${esc(r.next[1])}</div>`:'<div class="muted small" style="margin-top:6px">Top rank reached. Amazing!</div>'}</div>`;
   LEVELS.forEach((L,li)=>{
     const st=levelStats(li);
@@ -398,6 +489,7 @@ function vLearn(){
     </div>
     <p class="def">${esc(o.d)}</p>
     ${R[o.w]?'<h3 style="font-size:1rem;margin-top:16px">Word parts</h3>'+partsHtml(o,true):'<p class="muted small" style="margin-top:14px">No word parts for this one. Learn it by sound and shape: tap 🔤 and say each letter with the voice.</p>'}
+    ${patBox(n)}
     ${storyBox(n)}
     <div class="row" style="justify-content:center;margin-top:16px"><button class="btn flagbtn" data-act="flag" data-n="${n}" aria-pressed="${f}">🚩 ${f?'Flagged':'Flag to review'}</button></div>
     <div class="dots" aria-hidden="true">${list.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
@@ -417,8 +509,8 @@ function vTest(){
   let fb='';
   if(v.done){
     const r=v.res[v.res.length-1];
-    if(r.ok)fb=`<div class="fb good pop"><div class="lx">✅ ${r.hint?'Correct!':'Perfect!'} +${r.hint?5:10} XP</div>${r.accent?`<div class="small">Full spelling: <b>${esc(o.w)}</b></div>`:''}${v.mode==='flag'?'<div class="small">Unflagged. Nice work!</div>':''}</div>`;
-    else fb=`<div class="fb badf"><div class="lx">Not quite. Here's the spelling:</div><div class="letters">${diff(v.given,o.w)}</div><div class="small" style="margin-top:4px">You wrote: <b>${esc(v.given||'(blank)')}</b>${v.mode!=='flag'?' · 🚩 flagged for review':''}</div>${R[o.w]?partsHtml(o,true):''}</div>${badges(o)}${storyBox(n)}`;
+    if(r.ok)fb=`<div class="fb good pop"><div class="lx">✅ ${r.hint?'Correct!':'Perfect!'} +${r.hint?5:10} XP</div>${r.accent?`<div class="small">Full spelling: <b>${esc(o.w)}</b></div>`:''}${v.mode==='flag'?'<div class="small">Unflagged. Nice work!</div>':''}</div>${patBox(n)}`;
+    else fb=`<div class="fb badf"><div class="lx">Not quite. Here's the spelling:</div><div class="letters">${diff(v.given,o.w)}</div><div class="small" style="margin-top:4px">You wrote: <b>${esc(v.given||'(blank)')}</b>${v.mode!=='flag'?' · 🚩 flagged for review':''}</div>${R[o.w]?partsHtml(o,true):''}</div>${patBox(n)}${badges(o)}${storyBox(n)}`;
   }
   return `<div class="crumb"><button class="back" data-act="quit">← Quit</button><span class="muted small" style="margin-left:auto">${title} · ${v.i+1}/${v.list.length}</span></div>
   <div class="card wordcard">
@@ -429,12 +521,13 @@ function vTest(){
       <input id="ans" class="answer" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type what you hear" value="${esc(v.given)}" ${v.done?'readonly':''}>
     </form>
     ${v.done?'':`<div class="hints" aria-label="Hints">
-      <button class="btn" data-act="hint" data-h="d" aria-pressed="${!!hs.d}">💬 Meaning</button>
-      <button class="btn" data-act="hint" data-h="p" aria-pressed="${!!hs.p}">🏷️ Part of speech</button>
+      <button class="btn" data-act="hint" data-h="o" aria-pressed="${!!hs.o}">🙋 Language of origin?</button>
+      <button class="btn" data-act="hint" data-h="d" aria-pressed="${!!hs.d}">💬 Definition?</button>
+      <button class="btn" data-act="hint" data-h="p" aria-pressed="${!!hs.p}">🏷️ Part of speech?</button>
       <button class="btn" data-act="hint" data-h="r" aria-pressed="${!!hs.r}" ${R[o.w]?'':'disabled'}>🌱 Roots</button>
       <button class="btn" data-act="hint" data-h="l" aria-pressed="${!!hs.l}">🔡 First letter</button>
-      <button class="btn" data-act="hint" data-h="o" aria-pressed="${!!hs.o}">🌍 Origin</button>
     </div>
+    <p class="muted small" style="margin:6px 0 0">The ? questions are free, as at a real bee. Roots and first letter halve the points.</p>
     ${hs.d||hs.p||hs.r||hs.l||hs.o?`<div class="hintbox">${hs.o?(()=>{const L=langOf(o),m=LMETA[L.c];return `<div><b>Origin:</b> ${m.ic} ${esc(m.name)}${L.note&&L.c==='O'?' ('+esc(L.note)+')':''}. <span class="muted">${esc(m.clue)}</span></div>`})():''}${hs.p?`<div><b>Part of speech:</b> ${esc(o.p)}</div>`:''}${hs.d?`<div><b>Meaning:</b> ${esc(o.d)}</div>`:''}${hs.l?`<div><b>Starts with:</b> “${esc(o.w[0])}” · ${[...o.w].length} letters</div>`:''}${hs.r?partsHtml(maskParts(o),true):''}</div>`:''}`}
     ${fb}
     <div class="row" style="justify-content:center;margin-top:14px">${v.done?`<button class="btn pri" data-act="nextq" id="nextBtn">${v.i<v.list.length-1?'Next word →':'See results'}</button>`:`<button class="btn pri" data-act="check">Check ✓</button><button class="btn ghost" data-act="skip">I don't know</button>`}</div>
@@ -458,7 +551,7 @@ function check(skip){
   v.given=skip?'':inp.value;
   if(!skip&&!v.given.trim()){inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');toast('Type your spelling first');return}
   const g=norm(v.given),ok=!skip&&[o.w,...(o.alt||[])].some(x=>norm(x)===g);
-  const hint=Object.keys(v.hints).length>0,accent=ok&&v.given.trim()!==o.w&&norm(o.w)!==o.w.toLowerCase();
+  const hint=!!(v.hints.r||v.hints.l),accent=ok&&v.given.trim()!==o.w&&norm(o.w)!==o.w.toLowerCase();
   const s=ws(n);s.seen=true;S.answers++;bumpStreak();
   if(ok){s.c++;s.r++;S.right++;addXp(hint?5:10);sfx.ok();if(v.mode==='flag')s.f=false;announce('Correct')}
   else{s.m++;s.r=0;if(v.mode!=='flag')s.f=true;sfx.bad();announce('Not quite. The spelling is '+[...o.w].join(' '))}
@@ -530,6 +623,122 @@ function showPart(k){
 }
 $('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('dlg').close()});
 
+/* ---------- Patterns tab ---------- */
+let psel=null;
+const BROAD=new Set(['vt','mage','ie','suf','pl','eding','dvow','dll','dss','dx','cmp']);
+function arcPath(r0,r1,a0,a1){
+  if(a1-a0>=Math.PI*2-1e-6)a1=a0+Math.PI*2-1e-4;
+  const C=160,pt=(r,a)=>(C+r*Math.cos(a)).toFixed(2)+' '+(C+r*Math.sin(a)).toFixed(2),lg=a1-a0>Math.PI?1:0;
+  return `M${pt(r1,a0)}A${r1} ${r1} 0 ${lg} 1 ${pt(r1,a1)}L${pt(r0,a1)}A${r0} ${r0} 0 ${lg} 0 ${pt(r0,a0)}Z`;
+}
+const mastPct=ns=>ns.length?ns.filter(n=>status(n)==='mastered').length/ns.length:0;
+function wheel(){
+  const T=W.length;let a=-Math.PI/2,fam='',leaf='',ring='',lab='';
+  const dim=k=>psel&&psel.k!==k&&!(psel.t==='fam'&&PATK[k]&&PATK[k].f===psel.k);
+  for(const F of FAM){
+    const ps=PATS.filter(q=>q.f===F.k&&PRIMN[q.k].length);if(!ps.length)continue;const fa0=a;
+    ps.forEach((q,i)=>{const c=PRIMN[q.k].length,sw=c/T*2*Math.PI,a1=a+sw,sel=psel&&psel.k===q.k;
+      leaf+=`<path d="${arcPath(106,sel?152:146,a,a1)}" fill="${F.col}" fill-opacity="${[.92,.62,.8,.5,.72,.58][i%6]}" stroke="var(--card)" stroke-width="1.5" opacity="${dim(q.k)?.3:1}" data-act="psel" data-t="pat" data-k="${q.k}" tabindex="0" role="button" aria-label="${esc(q.name)}, ${c} words"><title>${esc(q.name)} · ${c} words</title></path>`;
+      const mf=mastPct(PRIMN[q.k]);if(mf>0)ring+=`<path d="${arcPath(155,160,a,a+sw*mf)}" fill="var(--ok)"/>`;
+      a=a1});
+    const fa1=a,mid=(fa0+fa1)/2,n=ps.reduce((t,q)=>t+PRIMN[q.k].length,0);
+    fam+=`<path d="${arcPath(58,104,fa0,fa1)}" fill="${F.col}" stroke="var(--card)" stroke-width="2" opacity="${psel&&psel.t==='fam'&&psel.k!==F.k||psel&&psel.t==='pat'&&PATK[psel.k].f!==F.k?.35:1}" data-act="psel" data-t="fam" data-k="${F.k}" tabindex="0" role="button" aria-label="${esc(F.name)}, ${n} words"><title>${esc(F.name)} · ${n} words</title></path>`;
+    if(fa1-fa0>.3)lab+=`<text x="${(160+81*Math.cos(mid)).toFixed(1)}" y="${(160+81*Math.sin(mid)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="18" pointer-events="none">${F.ic}</text>`;
+  }
+  let big=T,small='words';
+  if(psel){if(psel.t==='fam'){big=PATS.filter(q=>q.f===psel.k).reduce((t,q)=>t+PRIMN[q.k].length,0);small=FAMK[psel.k].name}else{big=PRIMN[psel.k].length;small=PATK[psel.k].name}}
+  if(small.length>16)small=small.slice(0,15)+'…';
+  return `<svg class="donut" viewBox="0 0 320 320" role="group" aria-label="Pattern wheel: tap a slice">${fam}${leaf}${ring}${lab}
+    <circle cx="160" cy="160" r="55" fill="var(--card)"/>
+    <text x="160" y="152" text-anchor="middle" font-family="Lexend" font-weight="800" font-size="30" fill="var(--ink)">${big}</text>
+    <text x="160" y="178" text-anchor="middle" font-family="Lexend" font-size="11" fill="var(--soft)">${esc(small)}</text></svg>`;
+}
+function patRow(q){const F=FAMK[q.f],mp=Math.round(mastPct(MEM[q.k])*100);
+  return `<button class="prow" style="border-left-color:${F.col}" data-act="group" data-kind="pat" data-k="${q.k}"><span class="grow"><span class="lx" style="font-size:.98rem">${esc(q.name)}</span><span class="muted small" style="display:block">${MEM[q.k].length} words · ${MEM[q.k].slice(0,4).map(n=>hlPat(BY[n],q)).join(', ')}</span><span class="mini" aria-label="${mp}% mastered"><i style="width:${mp}%"></i></span></span><span aria-hidden="true">›</span></button>`}
+function selPanel(){
+  if(!psel)return `<p class="muted small" style="text-align:center;margin:8px 0 0">Tap a slice. Inner ring: rule families. Outer ring: single rules. Green edge: words mastered.</p>`;
+  if(psel.t==='fam'){const F=FAMK[psel.k];return `<div class="famhead"><span class="dot" style="background:${F.col}"></span><h3 style="font-size:1.1rem">${F.ic} ${esc(F.name)}</h3></div><div class="list">${PATS.filter(q=>q.f===F.k).map(patRow).join('')}</div>`}
+  const q=PATK[psel.k],F=FAMK[q.f];
+  return `<div class="patbox" style="border-color:${F.col}"><div class="muted small">${F.ic} ${esc(F.name)}</div><div class="lx" style="font-size:1.2rem">${esc(q.name)}</div><p style="margin:.4em 0">${esc(q.rule)}</p>
+  <div class="letters" style="font-size:1.05rem;letter-spacing:0">${MEM[q.k].slice(0,8).map(n=>hlPat(BY[n],q)).join(' · ')}</div>
+  <div class="row"><button class="btn ok" data-act="pdrill" data-k="${q.k}">🎯 Drill ${MEM[q.k].length} words</button><button class="btn" data-act="group" data-kind="pat" data-k="${q.k}">Open rule</button></div></div>`;
+}
+function weakPats(){
+    return PATS.map(q=>{let m=0,c=0;for(const n of MEM[q.k]){if(BROAD.has(q.k)&&PRIM[n]!==q.k)continue;const s=S.w[n];if(s){m+=s.m;c+=s.c}}return{q,m,c}})
+    .filter(x=>x.m>0&&!x.q.only&&x.q.k!=='cap').sort((a,b)=>b.m-a.m||a.c/(a.c+a.m)-b.c/(b.c+b.m)).slice(0,5);
+}
+function weakPanel(){const ws=weakPats();
+  return `<div class="card"><h3 style="font-size:1.05rem">🎯 Your weak patterns</h3><p class="muted small" style="margin:.3em 0 8px">The rules you miss most. Drill one until it sticks.</p>
+  ${ws.length?`<div class="list">${ws.map(x=>`<div class="li"><span class="dot" style="background:${FAMK[x.q.f].col}"></span><div class="grow"><div class="w" style="font-size:.98rem">${esc(x.q.name)}</div><div class="muted small">${x.m} miss${x.m===1?'':'es'} · ${Math.round(x.c/(x.c+x.m)*100)}% right</div></div><button class="btn" data-act="pdrill" data-k="${x.q.k}">Drill</button></div>`).join('')}</div>`:'<p class="muted small">No misses yet. Take a test and the rules you miss most show up here.</p>'}</div>`;
+}
+function vPatterns(){
+  return `<h2>Spelling patterns</h2><p class="muted" style="margin:.3em 0 12px">Most hard words follow a few dozen rules. Learn one rule and you learn many words at once.</p>
+  <div class="row" style="margin-bottom:14px"><button class="btn pri" data-act="speed">⚡ Speed round · 60 s</button></div>
+  <div class="card">${wheel()}${selPanel()}</div>
+  <div style="margin-top:16px">${weakPanel()}</div>
+  <h3 style="font-size:1.1rem;margin-top:22px">All rules</h3>
+  ${FAM.map(F=>`<div class="famhead"><span class="dot" style="background:${F.col}"></span><h3 style="font-size:1rem">${F.ic} ${esc(F.name)}</h3><span class="muted small">${PATS.filter(q=>q.f===F.k).reduce((t,q)=>t+PRIMN[q.k].length,0)} words</span></div><div class="list">${PATS.filter(q=>q.f===F.k).map(patRow).join('')}</div>`).join('')}`;
+}
+function patBox(n){
+  const o=BY[n],q=PATK[PRIM[n]],F=FAMK[q.f],more=PATS.filter(x=>x.k!==q.k&&!x.only&&x.k!=='cap'&&!BROAD.has(x.k)&&MEMS[x.k].has(n)).slice(0,4);
+  return `<div class="patbox" style="border-color:${F.col}"><div class="muted small lx">📐 Spelling pattern</div><div class="letters">${hlPat(o,q)}</div>
+  <button class="pattag" style="border-color:${F.col}" data-act="group" data-kind="pat" data-k="${q.k}"><span class="dot" style="background:${F.col}"></span>${esc(q.name)}</button>
+  <p class="small" style="margin:.5em 0 0">${esc(q.rule)}</p>
+  ${more.length?`<div class="small muted" style="margin-top:8px">Also follows:</div><div class="badges" style="justify-content:flex-start;margin-top:4px">${more.map(x=>`<button class="pattag" style="border-color:${FAMK[x.f].col}" data-act="group" data-kind="pat" data-k="${x.k}">${hlPat(o,x)}</button>`).join('')}</div>`:''}</div>`;
+}
+
+/* ---------- Speed round ---------- */
+let spTimer=null;
+function stopSpeed(){if(spTimer){clearInterval(spTimer);spTimer=null}}
+function speedPool(){
+  let ns=W.filter(o=>{const s=S.w[o.n];return s&&s.c>0&&s.r>0}).map(o=>o.n),src='words you already spelled right';
+  if(ns.length<8){ns=W.filter(o=>status(o.n)!=='new').map(o=>o.n);src='words you have studied'}
+  if(ns.length<8){ns=UNITS[0].flat();src='Level 1 words (study more and this becomes your own list)'}
+  return{ns,src};
+}
+function vSpeed(){
+  const v=view;
+  if(!v.started){const {ns,src}=speedPool();
+    return `<div class="crumb"><button class="back" data-act="tab">← Back</button></div>
+    <div class="card wordcard"><div style="font-size:3rem">⚡</div><h2>Speed round</h2><p class="muted" style="max-width:44ch;margin:.5em auto">60 seconds. Hear a word, type it, press Enter. Easy words become automatic, so your study time goes to the hard ones.</p>
+    <p class="small">Word pool: <b>${ns.length}</b> ${esc(src)}<br>Best score: <b>${S.speedBest||0}</b></p>
+    <button class="btn pri" data-act="spstart" style="min-width:160px">Start ▶</button></div>`}
+  const left=Math.max(0,v.end-Date.now());
+  return `<div class="crumb"><button class="back" data-act="spquit">■ Stop</button><span class="lx" style="margin-left:auto">✅ ${v.score}</span></div>
+  <div class="card wordcard"><div class="bar"><i id="spBar" class="l" style="width:${left/600}%"></i></div><div class="spd" id="spSec">${Math.ceil(left/1000)}</div>
+  <button class="mic" data-act="spsay" aria-label="Hear the word again">${ICON.speak}</button>
+  <form autocomplete="off" onsubmit="return false"><label class="sr" for="ans">Type the spelling</label><input id="ans" class="answer" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="type and press Enter"></form>
+  <div id="spFlash" style="min-height:1.8em;margin-top:8px;font:600 1rem Lexend,sans-serif">${v.flash||''}</div>
+  <div class="row" style="justify-content:center"><button class="btn pri" data-act="spgo">Enter ↵</button><button class="btn ghost" data-act="spskip">Skip</button></div></div>`;
+}
+function startSpeed(){
+  const {ns}=speedPool();Object.assign(view,{started:true,list:shuffle(ns),i:0,score:0,miss:[],flash:'',end:Date.now()+60000});
+  render();say(BY[view.list[0]].w);stopSpeed();
+  spTimer=setInterval(()=>{if(!view||view.type!=='speed'){stopSpeed();return}const left=Math.max(0,view.end-Date.now());
+    const b=$('spBar'),t=$('spSec');if(b)b.style.width=(left/600)+'%';if(t)t.textContent=Math.ceil(left/1000);if(!left)finishSpeed()},200);
+}
+function spSubmit(skip){
+  const v=view;if(!v||v.type!=='speed'||!v.started)return;const n=v.list[v.i],o=BY[n],given=$('ans').value;
+  if(!skip&&!given.trim())return;
+  const ok=!skip&&[o.w,...(o.alt||[])].some(x=>norm(x)===norm(given)),s=ws(n);s.seen=true;S.answers++;
+  if(ok){v.score++;s.c++;s.r++;S.right++;addXp(3);sfx.ok();v.flash=`<span style="color:var(--ok)">✅ ${esc(o.w)}</span>`}
+  else{s.m++;s.r=0;s.f=true;v.miss.push(n);sfx.bad();v.flash=`<span style="color:var(--bad)">❌ ${esc(o.w)}</span>`}
+  save();v.i++;if(v.i>=v.list.length){v.list=shuffle(v.list);v.i=0}
+  render();say(BY[v.list[v.i]].w);
+}
+function finishSpeed(){
+  stopSpeed();const v=view;if(!v||v.type!=='speed')return;
+  if(!v.started){go(tab);return}
+  const prev=S.speedBest||0;S.speedBest=Math.max(prev,v.score);bumpStreak();save();if(v.score)sfx.win();
+  open({type:'speedres',score:v.score,miss:[...new Set(v.miss)],prev});
+}
+function vSpeedRes(){
+  const v=view;
+  return `<div class="card wordcard"><div style="font-size:3rem">⚡</div><div class="spd">${v.score}</div><h2>${v.score>v.prev?'New best score!':'words in 60 seconds'}</h2><p class="muted">Best: ${S.speedBest}</p>
+  ${v.miss.length?`<h3 style="font-size:1rem;margin-top:10px">Missed (flagged 🚩)</h3><div class="list" style="text-align:left">${v.miss.map(n=>wordRow(n)).join('')}</div>`:''}
+  <div class="row" style="justify-content:center;margin-top:16px"><button class="btn pri" data-act="speed">⚡ Go again</button><button class="btn ghost" data-act="tab">Back</button></div></div>`;
+}
+
 /* ---------- Groups tab ---------- */
 let gseg='lang';
 function vGroups(){
@@ -553,9 +762,12 @@ function vStories(){
 }
 function vGroup(){
   const g=view.g,G=groupInfo(g);
-  return `<div class="crumb"><button class="back" data-act="tab">← Groups</button></div>
-  <div class="card"><div class="lx" style="font-size:1.4rem">${G.ic} ${esc(G.title)} <span class="muted small">${G.ns.length} word${G.ns.length===1?'':'s'}</span></div><p class="muted" style="margin:.4em 0 12px">${esc(G.clue)}</p>
-  ${G.ns.length?`<div class="row"><button class="btn pri" data-act="learngroup">📖 Learn cards</button><button class="btn" data-act="testgroup">✏️ Test ${Math.min(10,G.ns.length)} words</button>${G.ns.length>10?`<button class="btn ghost" data-act="testgroupall">Test all ${G.ns.length}</button>`:''}</div>`:''}</div>
+  const isPat=g.kind==='pat';
+  return `<div class="crumb"><button class="back" data-act="tab">← ${isPat?'Patterns':'Groups'}</button></div>
+  <div class="card" ${isPat?`style="border-left:8px solid ${G.col}"`:''}><div class="lx" style="font-size:1.4rem">${G.ic} ${esc(G.title)} <span class="muted small">${G.ns.length} word${G.ns.length===1?'':'s'}</span></div><p class="muted" style="margin:.4em 0 12px">${esc(G.clue)}</p>
+  ${isPat?`<p class="small muted" style="margin:-4px 0 12px">${PRIMN[g.k].length} of these sit in this rule’s slice of the pattern wheel; the rest are mainly sorted under a stronger rule.</p>`:''}
+  ${isPat&&G.ns.length?`<div class="row" style="margin-bottom:8px"><button class="btn ok" data-act="testgroupall">🎯 Drill all ${G.ns.length} back to back</button></div>`:''}
+  ${G.ns.length?`<div class="row"><button class="btn ${isPat?'':'pri'}" data-act="learngroup">📖 Learn cards</button><button class="btn" data-act="testgroup">✏️ Test ${Math.min(10,G.ns.length)} words</button>${G.ns.length>10&&!isPat?`<button class="btn ghost" data-act="testgroupall">Test all ${G.ns.length}</button>`:''}</div>`:''}</div>
   <div class="list">${G.ns.map(n=>groupRow(n,G,g)).join('')||'<p class="muted">No words here yet.</p>'}</div>`;
 }
 function groupRow(n,G,g){const o=BY[n],f=isFlag(n),st=status(n),note=G.note(n);
@@ -609,6 +821,7 @@ function vProg(){
     <div class="card"><div class="num">${S.xp}</div><div class="muted small">XP · ${esc(rank().name)}</div></div>
     <div class="card"><div class="num">${fl}</div><div class="muted small">flagged to review</div></div>
   </div>
+  <div style="margin-top:16px">${weakPanel()}</div>
   <div class="card" style="margin-top:16px"><h3 style="font-size:1.05rem;margin-bottom:10px">By level</h3>
   ${LEVELS.map((L,li)=>{const s=levelStats(li);return `<div style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b>Level ${li+1} · ${L.name}</b><span class="muted small">${s.m} mastered · ${s.l} learning · ${s.t-s.m-s.l} new</span></div><div class="bar" style="margin-top:6px"><i class="m" style="width:${s.m/s.t*100}%"></i><i class="l" style="width:${s.l/s.t*100}%"></i></div></div>`}).join('')}
   <div class="legend muted" style="justify-content:flex-start"><span><i style="background:var(--ok)"></i>mastered (right twice in a row)</span><span><i style="background:var(--hon)"></i>learning</span></div></div>
@@ -643,7 +856,7 @@ document.addEventListener('click',e=>{
     case'sayq':sayCurrent();break;
     case'slowq':say(BY[view.list[view.i]].w,0.5);break;
     case'flag':{const s=ws(n);s.f=!s.f;save();sfx.flag();toast(s.f?'🚩 Flagged “'+BY[n].w+'”':'Unflagged “'+BY[n].w+'”');const y=window.scrollY;render();window.scrollTo(0,y);break}
-    case'hint':{view.given=$('ans').value;view.hints[b.dataset.h]=true;render();if(b.dataset.h==='d')say(BY[view.list[view.i]].d);break}
+    case'hint':{view.given=$('ans').value;view.hints[b.dataset.h]=true;render();const ho=BY[view.list[view.i]];if(b.dataset.h==='d')say(ho.d);if(b.dataset.h==='p')say(ho.p);if(b.dataset.h==='o'){const L=langOf(ho);say(L.c==='N'?'It comes from a name: '+L.note:L.c==='O'?'Language of origin: '+L.note:'Language of origin: '+LMETA[L.c].name)}break}
     case'check':check(false);break;
     case'skip':check(true);break;
     case'nextq':nextQ();break;
@@ -651,9 +864,17 @@ document.addEventListener('click',e=>{
     case'retry':if(view.mode==='group'){startTest(shuffle(groupInfo(view.g).ns).slice(0,10),'group',{g:view.g});break}if(view.mode==='unit')startTest(UNITS[view.li][view.ui],'unit',{li:view.li,ui:view.ui});else{const fl=shuffle(W.filter(o=>isFlag(o.n)).map(o=>o.n)).slice(0,15);fl.length?startTest(fl,'flag'):go('flag')}break;
     case'part':showPart(b.dataset.k);break;
     case'gseg':gseg=b.dataset.k;render();break;
-    case'group':{if($('dlg').open)$('dlg').close();if(hasTTS)speechSynthesis.cancel();tab='roots';const g={kind:b.dataset.kind,k:b.dataset.k};gseg=g.kind==='root'?'roots':g.kind==='trap'?'traps':g.kind==='story'?'story':'lang';open({type:'group',g});break}
+    case'psel':psel=(psel&&psel.k===b.dataset.k)?null:{t:b.dataset.t,k:b.dataset.k};render();break;
+    case'pdrill':tab='pat';startTest(shuffle(MEM[b.dataset.k]),'group',{g:{kind:'pat',k:b.dataset.k}});break;
+    case'speed':open({type:'speed',started:false});break;
+    case'spstart':startSpeed();break;
+    case'spgo':spSubmit(false);break;
+    case'spskip':spSubmit(true);break;
+    case'spsay':say(BY[view.list[view.i]].w,null,b);break;
+    case'spquit':finishSpeed();break;
+    case'group':{if($('dlg').open)$('dlg').close();if(hasTTS)speechSynthesis.cancel();tab=b.dataset.kind==='pat'?'pat':'roots';const g={kind:b.dataset.kind,k:b.dataset.k};gseg=g.kind==='root'?'roots':g.kind==='trap'?'traps':g.kind==='story'?'story':'lang';open({type:'group',g});break}
     case'groupback':open({type:'group',g:view.g});break;
-    case'cardone':{const g={kind:b.dataset.kind,k:b.dataset.k},ns=groupInfo(g).ns;tab='roots';open({type:'learn',list:ns,i:Math.max(0,ns.indexOf(n)),from:'group',g});say(BY[n].w);break}
+    case'cardone':{const g={kind:b.dataset.kind,k:b.dataset.k},ns=groupInfo(g).ns;tab=g.kind==='pat'?'pat':'roots';open({type:'learn',list:ns,i:Math.max(0,ns.indexOf(n)),from:'group',g});say(BY[n].w);break}
     case'learngroup':{const ns=groupInfo(view.g).ns;open({type:'learn',list:ns,i:0,from:'group',g:view.g});say(BY[ns[0]].w);break}
     case'testgroup':case'testgroupall':{const ns=shuffle(groupInfo(view.g).ns);startTest(a==='testgroup'?ns.slice(0,10):ns,'group',{g:view.g});break}
     case'editstory':editStory(n);break;
@@ -669,7 +890,9 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
+  if(!view&&e.key==='Enter'&&e.target.dataset&&e.target.dataset.act==='psel'){e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
   if(!view||$('dlg').open)return;
+  if(view.type==='speed'&&view.started&&e.key==='Enter'){e.preventDefault();spSubmit(false);return}
   if(view.type==='test'&&e.key==='Enter'){e.preventDefault();view.done?nextQ():check(false)}
   else if(view.type==='learn'&&e.target.tagName!=='INPUT'){
     if(e.key==='ArrowRight'&&view.i<view.list.length-1){view.i++;render();say(BY[view.list[view.i]].w)}
