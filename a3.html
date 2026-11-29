@@ -11,19 +11,19 @@
   --bg:#fff3c4;--card:#fffdf4;--ink:#3a2208;--soft:#7a5a2a;--line:#ecd590;--hon:#ffc83a;--honink:#3a2208;
   --act:#2343d4;--actink:#fff;--ok:#137a3e;--okbg:#e3f6e9;--bad:#c0261f;--badbg:#fde8e6;--flag:#d9480f;
   --pre:#7c3aed;--prebg:#f1e9ff;--root:#0e7490;--rootbg:#e0f5f9;--suf:#b45309;--sufbg:#fff0d6;--base:#57534e;--basebg:#f1efe9;
-  --lock:#cbb47a;--shadow:0 2px 0 var(--line);
+  --lock:#cbb47a;--mark:#ffe08a;--shadow:0 2px 0 var(--line);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#1d1407;--card:#2b1f0d;--ink:#fff0cc;--soft:#d9bf8c;--line:#4a3717;--hon:#e0a82a;--honink:#1d1407;
   --act:#8ea6ff;--actink:#0d1440;--ok:#6fdc9a;--okbg:#123222;--bad:#ff8a80;--badbg:#3a1714;--flag:#ff9a5c;
   --pre:#c4a5ff;--prebg:#2e2148;--root:#67d7ec;--rootbg:#0f3039;--suf:#ffbe6b;--sufbg:#3b2a10;--base:#d6d3d1;--basebg:#33302c;
-  --lock:#6b5626;
+  --lock:#6b5626;--mark:#6b4f12;
 }}
 :root[data-theme="dark"]{
   --bg:#1d1407;--card:#2b1f0d;--ink:#fff0cc;--soft:#d9bf8c;--line:#4a3717;--hon:#e0a82a;--honink:#1d1407;
   --act:#8ea6ff;--actink:#0d1440;--ok:#6fdc9a;--okbg:#123222;--bad:#ff8a80;--badbg:#3a1714;--flag:#ff9a5c;
   --pre:#c4a5ff;--prebg:#2e2148;--root:#67d7ec;--rootbg:#0f3039;--suf:#ffbe6b;--sufbg:#3b2a10;--base:#d6d3d1;--basebg:#33302c;
-  --lock:#6b5626;
+  --lock:#6b5626;--mark:#6b4f12;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -140,6 +140,22 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .links{margin-top:20px;font-size:.9rem}
 .links a{color:var(--act)}
+
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{border:0;background:none;border-radius:10px;min-height:42px;font:600 .8rem Lexend,sans-serif;color:var(--soft);padding:0 2px}
+.seg button[aria-selected=true]{background:var(--hon);color:var(--honink)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.gcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.gcard:hover{border-color:var(--act)}
+.gcard .ex{font:600 .92rem Lexend,sans-serif}
+.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font:600 .8rem Lexend,sans-serif;background:var(--bg);min-height:32px}
+.tag.lang{background:var(--hon);border-color:var(--hon);color:var(--honink)}
+.story{margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--bg);border:2px dashed var(--line);text-align:left}
+.story p{margin:.3em 0 .6em}
+textarea{width:100%;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;padding:10px;margin-top:8px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.rowbtn{flex:1;background:none;border:0;text-align:left;padding:0}
 @media (max-width:420px){.units{gap:7px}.unit{font-size:.9rem;border-width:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -155,7 +171,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
 <nav class="tabs" aria-label="Sections"><div class="in">
   <button data-tab="learn"><span class="ic" aria-hidden="true">🗺️</span>Levels</button>
-  <button data-tab="roots"><span class="ic" aria-hidden="true">🌱</span>Roots</button>
+  <button data-tab="roots"><span class="ic" aria-hidden="true">🧭</span>Groups</button>
   <button data-tab="flag"><span class="ic" aria-hidden="true">🚩</span>Flagged<span class="badge" id="flagBadge" hidden></span></button>
   <button data-tab="prog"><span class="ic" aria-hidden="true">📈</span>Progress</button>
 </div></nav>
@@ -188,9 +204,66 @@ function partsOf(o){
 const ROOTIX={};
 for(const o of W){const ps=R[o.w];if(!ps)continue;for(const [k] of ps){if(k[0]==='=')continue;(ROOTIX[k]=ROOTIX[k]||[]);if(!ROOTIX[k].includes(o.n))ROOTIX[k].push(o.n)}}
 
+/* ---------- keels: language, traps, stories ---------- */
+const LANG={"ran":"E","wind":"E","leg":"E","dirt":"E","rod":"E","good":"E","most":"E","shy":"E","bunny":"E","down":"E","steps":"E","drink":"E","silly":"E","sick":"E","path":"E","mist":"E","stars":"E","fire":"E","still":"E","hello":"E","bush":"E","late":"E","shell":"E","yarn":"E","wings":"E","sharp":"E","body":"E","house":"E","rich":"E","shift":"E","heart":"E","tusk":"E","shoot":"E","seal":"E","even":"E","dive":"E","claws":"E","crack":"E","come":"E","winter":"E","apple":"E","mossy":"E","yellow":"E","shine":"E","chips":"E","beans":"E","mouth":"E","year":"E","truth":"E","rabbit":"E","feed":"E","tallest":"E","inside":"E","frozen":"E","speak":"E","cliffs":"E","whale":"E","flock":"E","crunch":"E","beware":"E","sparkle":"E","sweater":"E","wrong":"E","hopped":"E","darkness":"E","always":"E","sprout":"E","carve":"E","shadows":"E","morning":"E","alive":"E","earth":"E","friend":"E","lovely":"E","half":"E","swift":"E","grandfather":"E","footprints":"E","fear":"E","thirsty":"E","peer":"E","riddle":"E","pancake":"E","illness":"E","lead":"E","groan":"E","sloth":"E","knit":"E","whistle":"E","indoors":"E","holiday":"E","spiders":"E","narrow":"E","pennies":"E","hiking":"E","tangy":"E","shivering":"E","grumpily":"E","smoothly":"E","seventy":"E","dangle":"E","frazzled":"E","cuddle":"E","puffy":"E","tiptoed":"E","clever":"E","wetlands":"E","butterflies":"E","kelp":"E","carefully":"E","sniffling":"E","beneath":"E","fickle":"E","molten":"E","woven":"E","thimble":"E","laughter":"E","hurdler":"E","business":"E","lullaby":"E","marlin":"E","Halloween":"E","fundraiser":"E","bellowed":"E","stragglers":"E","glamorous":"E","snarkiness":"E","haddock":"E","persnickety":"E","newt":"E","thrummed":"E","embankment":"E","lapels":"E","wallowing":"E","mewling":"E","blithely":"E","sauntered":"E","settee":"E","chickadee":"E","truck":"L","sound":"L","paper":"L","market":"L","lizard":"L","nurse":"L","money":"L","gentle":"L","voice":"L","peach":"L","total":"L","relax":"L","finish":"L","safety":"L","entire":"L","library":"L","hospital":"L","company":"L","medium":"L","remember":"L","result":"L","source":"L","beasts":"L","humble":"L","distance":"L","invite":"L","property":"L","tractor":"L","permit":"L","relief":"L","lunar":"L","proclaim":"L","custody":"L","rigid":"L","fierce":"L","salary":"L","disappear":"L","jovial":"L","inferior":"L","December":"L","duration":"L","dictionary":"L","reinstate":"L","examine":"L","versus":"L","opposite":"L","compromise":"L","incident":"L","investment":"L","bifocals":"L","suggested":"L","desperate":"L","interruption":"L","concentrate":"L","territory":"L","ridiculous":"L","exploratory":"L","integrity":"L","prejudice":"L","segregation":"L","civilian":"L","fertilizer":"L","suspension":"L","singularity":"L","fictitious":"L","convertible":"L","collateral":"L","initiation":"L","precedent":"L","materialize":"L","meticulous":"L","insurrection":"L","predecessor":"L","conscious":"L","matrilineal":"L","piteously":"L","arnica":"L","adrenaline":"L","generosity":"L","mortar":"L","unrelenting":"L","imperial":"L","persistent":"L","arsonists":"L","generator":"L","dominion":"L","authority":"L","decisively":"L","inanimate":"L","frequency":"L","auditory":"L","appetizing":"L","self-sufficient":"L","prospective":"L","subscription":"L","tenuous":"L","conspicuous":"L","preconception":"L","procession":"L","perpendicular":"L","seminal":"L","torrential":"L","reluctance":"L","consulate":"L","propeller":"L","juniper":"L","unconscious":"L","odorant":"L","irrelevant":"L","curriculum":"L","increments":"L","reassurance":"L","undulating":"L","comprehensible":"L","protectorate":"L","pulmonary":"L","alleviate":"L","despondent":"L","approximation":"L","legation":"L","affinities":"L","diffidence":"L","conflagration":"L","butane":"L","porpoises":"L","inaugurate":"L","bioluminescence":"L","vibrometer":"L","innocuous":"L","sputum":"L","annelids":"L","cerulean":"L","irascibility":"L","ampulla":"L","sensilla":"L","salicylic acid":"L","vibrissae":"L","lactobacillus":"L","spes phthisica":"L","tissues":"L","pamphlet":"L","basement":"G","geologist":"G","organism":"G","atmosphere":"G","helium":"G","monorail":"G","alphabetical":"G","synthetic":"G","salamanders":"G","perimeter":"G","magnesium":"G","hypothermia":"G","optometrist":"G","megahertz":"G","cosmodrome":"G","arthritis":"G","regolith":"G","pentathlete":"G","pheasants":"G","elliptical":"G","glaucoma":"G","iridium":"G","cemetery":"G","panoramic":"G","saxophone":"G","hemisphere":"G","apologetic":"G","diplomatically":"G","enigmatic":"G","hypothesis":"G","phenomenon":"G","phantasmal":"G","arachnid":"G","echolocation":"G","pathologically":"G","thermotaxis":"G","glycerin":"G","cataract":"G","alabaster":"G","psychological":"G","euphemism":"G","leprosy":"G","acolyte":"G","asymmetric":"G","eureka":"G","endothermy":"G","kerosene":"G","neurological":"G","mysticetes":"G","electrolytes":"G","ototoxic":"G","eponymous":"G","Presbyterian":"G","stomatopods":"G","chitinous":"G","solenodon":"G","trichobothria":"G","hurt":"F","easy":"F","fine":"F","cabin":"F","return":"F","cloak":"F","parade":"F","trouble":"F","stout":"F","guide":"F","mustard":"F","foolish":"F","charming":"F","pearls":"F","barge":"F","cottage":"F","soared":"F","buttons":"F","elite":"F","warrior":"F","compliment":"F","cutlery":"F","chisel":"F","quail":"F","disappointment":"F","truant":"F","annoyance":"F","rebuttal":"F","solidarity":"F","cartridge":"F","apprentice":"F","sorceress":"F","reservoir":"F","carrion":"F","burnished":"F","gauntlets":"F","cuisine":"F","modish":"F","finesse":"F","foliage":"F","crocheted":"F","brazier":"F","trenchant":"F","censers":"F","quiche":"F","assemblage":"F","mayonnaise":"F","éclair":"F","cul-de-sac":"F","frankincense":"F","rendezvous":"F","afraid":"F","embodiment":"E","bratwurst":"D","schnauzer":"D","dachshund":"D","Bildungsroman":"D","battalion":"I","fascism":"I","staccato":"I","sentinels":"I","influenza":"I","palazzo":"I","credenza":"I","arugula":"I","a cappella":"I","prosciutto":"I","breeze":"S","piñata":"S","albino":"S","indigo":"S","tortillas":"S","mascara":"S","duende":"S","romerillo":"S","ginger":"O|Sanskrit, via Greek and Latin","spray":"O|Dutch","pump":"O|Dutch","bamboo":"O|Malay","burlap":"O|origin unknown","awning":"O|origin unknown","lounge":"O|origin unknown","quizzically":"O|origin unknown","chimpanzees":"O|Kongo (Bantu language of Africa)","sputnik":"O|Russian","calibrate":"O|Arabic, via French","lemmings":"O|Norwegian","shar-pei":"O|Chinese","yakuza":"O|Japanese","bogong moth":"O|Dharug (Aboriginal Australian)","boycotting":"N|Charles Boycott, a land agent","granola":"N|brand name","Polaroid":"N|brand name","Japanese":"N|Japan","calico":"N|Calicut, a city in India","Caesar":"N|Julius Caesar","Doberman":"N|Louis Dobermann, the breeder","forsythia":"N|William Forsyth, a gardener","canter":"N|Canterbury, England (pilgrims’ pace)","Aeolus":"N|Greek god of the winds","Aphrodite":"N|Greek goddess of love","Amharic":"N|a language name","Krio":"N|a language name","Oregon":"N|place name","Senegal":"N|place name","Delaware":"N|place name","Tripoli":"N|place name","Pennsylvania":"N|place name","Eritrea":"N|place name","Gloucester":"N|place name","Sierra Leone":"N|place name","Addis Ababa":"N|place name","Cappadocia":"N|place name"};
+const LMETA={
+ G:{name:'Greek',ic:'🏛️',clue:'ph says “f”, ch says “k”, y in the middle of words, rh. Many science words.'},
+ L:{name:'Latin',ic:'📜',clue:'Endings like -tion, -sion, -ible, -able, -ous, -ate, -ent. Long words built from Latin roots.'},
+ F:{name:'French',ic:'🥐',clue:'Endings like -eau, -ette, -que, -age, -oir, silent final letters, é accents.'},
+ D:{name:'German',ic:'🥨',clue:'sch says “sh”, ei and ie, w can sound like “v”, words glued together.'},
+ I:{name:'Italian',ic:'🍝',clue:'Double consonants (zz, cc, tt, ll), endings -a, -o, -i; ci and ce say “ch”.'},
+ S:{name:'Spanish & Portuguese',ic:'🌮',clue:'ñ says “ny”, ll, endings -illa, -ino, -a, -o.'},
+ E:{name:'English & Norse',ic:'🌾',clue:'Short everyday words. Watch for silent k and w, gh, and endings -ness, -ly, -ful.'},
+ O:{name:'Other languages',ic:'🌏',clue:'Borrowed from Russian, Japanese, Chinese, Arabic, African and other languages. Learn the sound and the story.'},
+ N:{name:'Names & places',ic:'📍',clue:'Named after people, places or brands. Many start with a capital letter.'}};
+const LORDER='GLFDISEON'.split('');
+const langOf=o=>{const v=LANG[o.w]||'E',i=v.indexOf('|');return i<0?{c:v,note:''}:{c:v.slice(0,i),note:v.slice(i+1)}};
+const SILENT={knit:['k','silent k'],wrong:['w','silent w'],whistle:['t','silent t'],half:['l','silent l'],guide:['u','silent u'],friend:['i','silent i'],business:['i','silent i: “BIZ-ness”'],Caesar:['a','silent a: “SEE-zer”'],psychological:['p','silent p'],'spes phthisica':['ph','silent ph in phth'],rendezvous:['z','silent z and s: “RON-day-voo”'],Gloucester:['ce','said “GLOSS-ter”']};
+const TRAPS=[
+ {k:'double',name:'Double letters',ic:'👯',tip:'Which letter doubles? Say the double out loud when you spell: “c, c”.',re:/([a-z])\1/gi},
+ {k:'ieei',name:'ie or ei?',ic:'🔀',tip:'“i before e except after c” has many exceptions. Learn these by sight.',re:/ie|ei/gi},
+ {k:'silent',name:'Silent letters',ic:'🤫',tip:'Letters you write but don’t say. Say the word “the spelling way” to remember them.',list:true},
+ {k:'tion',name:'-tion, -sion or -cian?',ic:'🔚',tip:'All sound like “shun”. -tion is most common; -sion often follows l, n, r or s.',re:/(t|s|ss|c)ions?$/gi},
+ {k:'ance',name:'-ant/-ent, -ance/-ence',ic:'⚖️',tip:'These endings sound alike. Link the word to a cousin: persistent → persistence.',re:/(an|en)(ts?|ces?|cy)$/gi},
+ {k:'ible',name:'-ible or -able?',ic:'🎚️',tip:'-able often follows a whole English word; -ible often follows a Latin root.',re:/(i|a)ble$/gi},
+ {k:'accent',name:'Accents & marks',ic:'✨',tip:'Keep the accent: ñ, é. This app accepts plain letters, but a real bee may not.',re:/[^\x00-\x7f]+/g},
+ {k:'space',name:'Hyphens & two words',ic:'➖',tip:'Say “hyphen” or “space” when you spell these aloud.',re:/[ -]/g},
+ {k:'cap',name:'Capital letters',ic:'🔠',tip:'Names, places and months start with a capital letter.',re:/^[A-Z]/g}];
+const trapHas=(t,o)=>t.list?!!SILENT[o.w]:new RegExp(t.re.source,t.re.flags.replace('g','')).test(o.w);
+function hlWord(o,t){
+  const w=o.w;
+  if(t.list){const s=SILENT[w];if(!s)return esc(w);const i=w.indexOf(s[0]);return esc(w.slice(0,i))+'<mark>'+esc(s[0])+'</mark>'+esc(w.slice(i+s[0].length))}
+  const re=new RegExp(t.re.source,t.re.flags);let out='',last=0,m;
+  while((m=re.exec(w))){out+=esc(w.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>';last=m.index+m[0].length;if(!m[0].length)re.lastIndex++}
+  return out+esc(w.slice(last));
+}
+function hlRoot(o,key){
+  const w=o.w,lw=w.toLowerCase(),ps=R[w]||[];let pos=0,out='',last=0;
+  for(const [k,lab] of ps){const l=lab.replace(/-/g,'').toLowerCase(),i=lw.indexOf(l,pos);if(i<0)continue;
+    if(k===key){out+=esc(w.slice(last,i))+'<mark>'+esc(w.slice(i,i+l.length))+'</mark>';last=i+l.length}pos=i+l.length}
+  return out+esc(w.slice(last));
+}
+const story=n=>S.story&&S.story[n];
+function groupInfo(g){
+  if(g.kind==='lang'){const m=LMETA[g.k];return{title:m.name,ic:m.ic,clue:m.clue,ns:W.filter(o=>langOf(o).c===g.k).map(o=>o.n),note:n=>langOf(BY[n]).note,hl:n=>esc(BY[n].w)}}
+  if(g.kind==='trap'){const t=TRAPS.find(x=>x.k===g.k);return{title:t.name,ic:t.ic,clue:t.tip,ns:W.filter(o=>trapHas(t,o)).map(o=>o.n),note:n=>t.list?SILENT[BY[n].w][1]:'',hl:n=>hlWord(BY[n],t)}}
+  if(g.kind==='root'){const [l,m,k,orig]=P[g.k];return{title:l,ic:'🌱',clue:k+' meaning “'+m+'”, from '+orig,ns:ROOTIX[g.k]||[],note:()=>'',hl:n=>hlRoot(BY[n],g.k)}}
+  return{title:'My memory stories',ic:'💭',clue:'Words with your own silly picture. Read your story, then spell the word.',ns:W.filter(o=>story(o.n)).map(o=>o.n),note:n=>story(n)||'',hl:n=>esc(BY[n].w)};
+}
+function badges(o){
+  const L=langOf(o),m=LMETA[L.c],ts=TRAPS.filter(t=>trapHas(t,o));
+  return `<div class="badges"><button class="tag lang" data-act="group" data-kind="lang" data-k="${L.c}">${m.ic} ${esc(m.name)}${L.note?' · '+esc(L.note):''}</button>${ts.map(t=>`<button class="tag" data-act="group" data-kind="trap" data-k="${t.k}">${t.ic} ${esc(t.name)}</button>`).join('')}</div>`;
+}
+function storyBox(n){const s=story(n);return `<div class="story"><div class="lx small">💭 My memory picture</div>${s?`<p>${esc(s)}</p><button class="btn ghost" data-act="editstory" data-n="${n}">✏️ Edit</button>`:`<p class="muted small">Make up a silly picture for the tricky part, like “sep<b>a rat</b>e has a rat in it”.</p><button class="btn" data-act="editstory" data-n="${n}">＋ Add my story</button>`}</div>`}
+function editStory(n){const o=BY[n];$('dlgBody').innerHTML=`<div class="row" style="justify-content:space-between"><h3>💭 Story for “${esc(o.w)}”</h3><button class="ib" data-act="close" aria-label="Close">✕</button></div>
+  <p class="muted small" style="margin:.5em 0 0">Make a silly picture that points at the tricky part. Example: “sep<b>a rat</b>e has a rat in it.”</p>
+  <label class="sr" for="storyTxt">Your story</label><textarea id="storyTxt" rows="4" maxlength="300">${esc(story(n)||'')}</textarea>
+  <div class="row" style="margin-top:10px;justify-content:flex-end">${story(n)?`<button class="btn ghost" data-act="delstory" data-n="${n}">Delete</button>`:''}<button class="btn pri" data-act="savestory" data-n="${n}">Save story</button></div>`;
+  if(!$('dlg').open)$('dlg').showModal();setTimeout(()=>$('storyTxt').focus(),50)}
+
 /* ---------- saved progress ---------- */
 const KEY='beeAcademy.v1';
-const blank=()=>({w:{},u:{},xp:0,streak:{last:'',days:0},best:0,set:{voice:'',rate:0.85,sfx:true},answers:0,right:0});
+const blank=()=>({w:{},u:{},xp:0,streak:{last:'',days:0},best:0,story:{},set:{voice:'',rate:0.85,sfx:true},answers:0,right:0});
 let S=blank();
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(blank(),j,{set:Object.assign(blank().set,j.set||{})})}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -264,8 +337,8 @@ function hud(){
 }
 function render(){
   hud();const a=$('app');
-  if(view){a.innerHTML=({unit:vUnit,learn:vLearn,test:vTest,result:vResult,rquiz:vRquiz})[view.type]();after();return}
-  a.innerHTML=({learn:vLevels,roots:vRoots,flag:vFlag,prog:vProg})[tab]();after();
+  if(view){a.innerHTML=({unit:vUnit,learn:vLearn,test:vTest,result:vResult,rquiz:vRquiz,group:vGroup})[view.type]();after();return}
+  a.innerHTML=({learn:vLevels,roots:vGroups,flag:vFlag,prog:vProg})[tab]();after();
 }
 function after(){
   const inp=$('ans');if(inp&&!view.done)setTimeout(()=>inp.focus(),50);
@@ -314,10 +387,10 @@ function wordRow(n){
 function vLearn(){
   const {list,i}=view,n=list[i],o=BY[n],f=isFlag(n);ws(n).seen=true;save();
   const alt=o.alt&&o.alt.length?`<div class="muted small">Also spelled: ${o.alt.map(esc).join(', ')}</div>`:'';
-  return `<div class="crumb"><button class="back" data-act="${view.from==='flag'?'tab':'unitback'}">← ${view.from==='flag'?'Flagged':'Unit'}</button><span class="muted small" style="margin-left:auto">${i+1} / ${list.length}</span></div>
+  return `<div class="crumb"><button class="back" data-act="${view.from==='flag'?'tab':view.from==='group'?'groupback':'unitback'}">← ${view.from==='flag'?'Flagged':view.from==='group'?'Group':'Unit'}</button><span class="muted small" style="margin-left:auto">${i+1} / ${list.length}</span></div>
   <div class="card wordcard">
     <button class="mic" data-act="say" data-n="${n}" aria-label="Hear the word">${ICON.speak}</button>
-    <div class="bigword">${esc(o.w)}</div><div class="pos">${esc(o.p)}</div>${alt}
+    <div class="bigword">${esc(o.w)}</div><div class="pos">${esc(o.p)}</div>${alt}${badges(o)}
     <div class="soundrow">
       <button class="btn" data-act="slow" data-n="${n}">🐢 Slow</button>
       <button class="btn" data-act="spell" data-n="${n}">🔤 Spell it out</button>
@@ -325,12 +398,13 @@ function vLearn(){
     </div>
     <p class="def">${esc(o.d)}</p>
     ${R[o.w]?'<h3 style="font-size:1rem;margin-top:16px">Word parts</h3>'+partsHtml(o,true):'<p class="muted small" style="margin-top:14px">No word parts for this one. Learn it by sound and shape: tap 🔤 and say each letter with the voice.</p>'}
+    ${storyBox(n)}
     <div class="row" style="justify-content:center;margin-top:16px"><button class="btn flagbtn" data-act="flag" data-n="${n}" aria-pressed="${f}">🚩 ${f?'Flagged':'Flag to review'}</button></div>
     <div class="dots" aria-hidden="true">${list.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
   </div>
   <div class="row" style="justify-content:space-between;margin-top:14px">
     <button class="btn" data-act="prev" ${i?'':'disabled'}>← Back</button>
-    ${i<list.length-1?'<button class="btn pri" data-act="next">Next →</button>':`<button class="btn ok" data-act="${view.from==='flag'?'testflag':'test'}">✏️ Take the test</button>`}
+    ${i<list.length-1?'<button class="btn pri" data-act="next">Next →</button>':`<button class="btn ok" data-act="${view.from==='flag'?'testflag':view.from==='group'?'testgroup':'test'}">✏️ Take the test</button>`}
   </div>`;
 }
 
@@ -339,12 +413,12 @@ function startTest(list,mode,meta){open(Object.assign({type:'test',list:shuffle(
 function sayCurrent(){if(view&&view.type==='test'){const b=document.querySelector('.mic');say(BY[view.list[view.i]].w,null,b)}}
 function vTest(){
   const v=view,n=v.list[v.i],o=BY[n],hs=v.hints;
-  const title=v.mode==='flag'?'Flagged practice':v.mode==='unit'?`Level ${v.li+1} · Unit ${v.ui+1} test`:'Practice';
+  const title=v.mode==='group'?groupInfo(v.g).title+' practice':v.mode==='flag'?'Flagged practice':v.mode==='unit'?`Level ${v.li+1} · Unit ${v.ui+1} test`:'Practice';
   let fb='';
   if(v.done){
     const r=v.res[v.res.length-1];
     if(r.ok)fb=`<div class="fb good pop"><div class="lx">✅ ${r.hint?'Correct!':'Perfect!'} +${r.hint?5:10} XP</div>${r.accent?`<div class="small">Full spelling: <b>${esc(o.w)}</b></div>`:''}${v.mode==='flag'?'<div class="small">Unflagged. Nice work!</div>':''}</div>`;
-    else fb=`<div class="fb badf"><div class="lx">Not quite. Here's the spelling:</div><div class="letters">${diff(v.given,o.w)}</div><div class="small" style="margin-top:4px">You wrote: <b>${esc(v.given||'(blank)')}</b>${v.mode!=='flag'?' · 🚩 flagged for review':''}</div>${R[o.w]?partsHtml(o,true):''}</div>`;
+    else fb=`<div class="fb badf"><div class="lx">Not quite. Here's the spelling:</div><div class="letters">${diff(v.given,o.w)}</div><div class="small" style="margin-top:4px">You wrote: <b>${esc(v.given||'(blank)')}</b>${v.mode!=='flag'?' · 🚩 flagged for review':''}</div>${R[o.w]?partsHtml(o,true):''}</div>${badges(o)}${storyBox(n)}`;
   }
   return `<div class="crumb"><button class="back" data-act="quit">← Quit</button><span class="muted small" style="margin-left:auto">${title} · ${v.i+1}/${v.list.length}</span></div>
   <div class="card wordcard">
@@ -359,8 +433,9 @@ function vTest(){
       <button class="btn" data-act="hint" data-h="p" aria-pressed="${!!hs.p}">🏷️ Part of speech</button>
       <button class="btn" data-act="hint" data-h="r" aria-pressed="${!!hs.r}" ${R[o.w]?'':'disabled'}>🌱 Roots</button>
       <button class="btn" data-act="hint" data-h="l" aria-pressed="${!!hs.l}">🔡 First letter</button>
+      <button class="btn" data-act="hint" data-h="o" aria-pressed="${!!hs.o}">🌍 Origin</button>
     </div>
-    ${hs.d||hs.p||hs.r||hs.l?`<div class="hintbox">${hs.p?`<div><b>Part of speech:</b> ${esc(o.p)}</div>`:''}${hs.d?`<div><b>Meaning:</b> ${esc(o.d)}</div>`:''}${hs.l?`<div><b>Starts with:</b> “${esc(o.w[0])}” · ${[...o.w].length} letters</div>`:''}${hs.r?partsHtml(maskParts(o),true):''}</div>`:''}`}
+    ${hs.d||hs.p||hs.r||hs.l||hs.o?`<div class="hintbox">${hs.o?(()=>{const L=langOf(o),m=LMETA[L.c];return `<div><b>Origin:</b> ${m.ic} ${esc(m.name)}${L.note&&L.c==='O'?' ('+esc(L.note)+')':''}. <span class="muted">${esc(m.clue)}</span></div>`})():''}${hs.p?`<div><b>Part of speech:</b> ${esc(o.p)}</div>`:''}${hs.d?`<div><b>Meaning:</b> ${esc(o.d)}</div>`:''}${hs.l?`<div><b>Starts with:</b> “${esc(o.w[0])}” · ${[...o.w].length} letters</div>`:''}${hs.r?partsHtml(maskParts(o),true):''}</div>`:''}`}
     ${fb}
     <div class="row" style="justify-content:center;margin-top:14px">${v.done?`<button class="btn pri" data-act="nextq" id="nextBtn">${v.i<v.list.length-1?'Next word →':'See results'}</button>`:`<button class="btn pri" data-act="check">Check ✓</button><button class="btn ghost" data-act="skip">I don't know</button>`}</div>
     <div class="dots" aria-hidden="true">${v.list.map((_,k)=>{const r=v.res[k];return`<i class="${r?(r.ok?'ok':'bad'):k===v.i?'on':''}"></i>`}).join('')}</div>
@@ -398,7 +473,7 @@ function nextQ(){
     const right=v.res.filter(r=>r.ok).length,pct=right/v.res.length;
     let st=0;if(v.mode==='unit'){st=pct===1?3:pct>=.8?2:pct>=.6?1:0;const id=v.li+'-'+v.ui,prev=stars(id);if(st>prev){S.u[id]=st;if(!prev&&st)addXp(25)}save()}
     if(pct>=.6)sfx.win();
-    open({type:'result',mode:v.mode,li:v.li,ui:v.ui,res:v.res,st,right});
+    open({type:'result',mode:v.mode,li:v.li,ui:v.ui,g:v.g,res:v.res,st,right});
   }
 }
 function vResult(){
@@ -415,7 +490,7 @@ function vResult(){
     <button class="btn" data-act="retry">↻ Try again</button>
     ${v.mode==='unit'&&nl!==null?`<button class="btn pri" data-act="gounit" data-li="${nl}" data-ui="${nu}">Next unit →</button>`:''}
     ${miss.length?'<button class="btn" data-act="tabflag">🚩 Practice flagged</button>':''}
-    <button class="btn ghost" data-act="tab">${tab==='flag'?'Back to flagged':'Back to levels'}</button>
+    ${v.mode==='group'?'<button class="btn ghost" data-act="groupback">Back to group</button>':`<button class="btn ghost" data-act="tab">${tab==='flag'?'Back to flagged':'Back to levels'}</button>`}
   </div></div>`;
 }
 function nxt(li,ui){if(ui+1<UNITS[li].length)return[li,ui+1];if(li+1<3)return[li+1,0];return[null,null]}
@@ -448,11 +523,43 @@ function showPart(k){
   else{[title,meaning,kind,origin]=P[k];ns=ROOTIX[k]||[]}
   body.innerHTML=`<div class="row" style="justify-content:space-between"><span class="rootchip ${kind}" style="font-size:1.4rem">${esc(title)}</span><button class="ib" data-act="close" aria-label="Close">✕</button></div>
   <p style="font-size:1.15rem;margin:12px 0 2px"><b>${esc(meaning)}</b></p><p class="muted small" style="margin:0">${esc(kind)} · from ${esc(origin)}</p>
+  ${k[0]!=='='?`<div class="row" style="margin-top:12px"><button class="btn pri" data-act="group" data-kind="root" data-k="${esc(k)}">🧭 Open as a group to practise</button></div>`:''}
   <h3 style="font-size:1rem;margin-top:16px">${ns.length} word${ns.length===1?'':'s'} on your list with this part</h3>
   <div class="list">${ns.map(n=>`<div class="li"><button class="ib" data-act="say" data-n="${n}" aria-label="Hear ${esc(BY[n].w)}">🔊</button><div class="grow"><div class="w">${esc(BY[n].w)}</div><div class="muted small">${esc(BY[n].d)}</div></div></div>`).join('')}</div>`;
   if(!d.open)d.showModal();
 }
 $('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('dlg').close()});
+
+/* ---------- Groups tab ---------- */
+let gseg='lang';
+function vGroups(){
+  const segs=[['lang','🌍 Language'],['roots','🌱 Roots'],['traps','⚠️ Traps'],['story','💭 Stories']];
+  let h=`<h2>Word groups</h2><p class="muted" style="margin:.3em 0 12px">Hang each word on a hook: where it comes from, its roots, its spelling traps, or your own story.</p>
+  <div class="seg" role="tablist">${segs.map(([k,l])=>`<button role="tab" aria-selected="${gseg===k}" data-act="gseg" data-k="${k}">${l}</button>`).join('')}</div>`;
+  if(gseg==='lang')h+=`<p class="small muted" style="margin-top:12px">Hearing “this sounds French” tells you the likely spelling. Each word is placed by its main source language (simplified).</p><div class="ggrid">${LORDER.map(c=>groupCard({kind:'lang',k:c})).join('')}</div>`;
+  else if(gseg==='traps')h+=`<p class="small muted" style="margin-top:12px">Spelling patterns that catch people out. The tricky part is highlighted.</p><div class="ggrid">${TRAPS.map(t=>groupCard({kind:'trap',k:t.k})).join('')}</div>`;
+  else if(gseg==='roots')h+=`<div style="margin-top:12px">${vRoots()}</div>`;
+  else h+=vStories();
+  return h;
+}
+function groupCard(g){const G=groupInfo(g);return `<button class="gcard" data-act="group" data-kind="${g.kind}" data-k="${esc(g.k)}"><span class="row" style="justify-content:space-between;width:100%"><span class="lx" style="font-size:1.05rem">${G.ic} ${esc(G.title)}</span><span class="pill">${G.ns.length}</span></span><span class="small muted">${esc(G.clue)}</span><span class="ex">${G.ns.slice(0,5).map(n=>G.hl(n)).join(' · ')}</span></button>`}
+function vStories(){
+  const mine=W.filter(o=>story(o.n)),need=W.filter(o=>isFlag(o.n)&&!story(o.n)),G=groupInfo({kind:'story',k:'me'});
+  return `<div class="card" style="margin-top:12px"><p style="margin:0">Use a story for the leftover oddballs: make a silly picture of your own, like “sep<b>a rat</b>e has a rat in it.” Add one from any word card.</p>
+  ${mine.length?`<div class="row" style="margin-top:12px"><button class="btn pri" data-act="group" data-kind="story" data-k="me">✏️ Practise my ${mine.length} stor${mine.length===1?'y':'ies'}</button></div>`:''}</div>
+  ${mine.length?`<h3 style="font-size:1rem;margin-top:18px">My stories</h3><div class="list">${mine.map(o=>groupRow(o.n,G,{kind:'story',k:'me'})).join('')}</div>`:''}
+  <h3 style="font-size:1rem;margin-top:18px">Flagged words without a story (${need.length})</h3>
+  ${need.length?`<div class="list">${need.map(o=>`<div class="li"><button class="ib" data-act="say" data-n="${o.n}" aria-label="Hear ${esc(o.w)}">🔊</button><div class="grow"><div class="w">${esc(o.w)}</div><div class="muted small">${esc(o.d)}</div></div><button class="btn" data-act="editstory" data-n="${o.n}">＋ Story</button></div>`).join('')}</div>`:'<p class="muted small">None right now. Words you miss get flagged and show up here.</p>'}`;
+}
+function vGroup(){
+  const g=view.g,G=groupInfo(g);
+  return `<div class="crumb"><button class="back" data-act="tab">← Groups</button></div>
+  <div class="card"><div class="lx" style="font-size:1.4rem">${G.ic} ${esc(G.title)} <span class="muted small">${G.ns.length} word${G.ns.length===1?'':'s'}</span></div><p class="muted" style="margin:.4em 0 12px">${esc(G.clue)}</p>
+  ${G.ns.length?`<div class="row"><button class="btn pri" data-act="learngroup">📖 Learn cards</button><button class="btn" data-act="testgroup">✏️ Test ${Math.min(10,G.ns.length)} words</button>${G.ns.length>10?`<button class="btn ghost" data-act="testgroupall">Test all ${G.ns.length}</button>`:''}</div>`:''}</div>
+  <div class="list">${G.ns.map(n=>groupRow(n,G,g)).join('')||'<p class="muted">No words here yet.</p>'}</div>`;
+}
+function groupRow(n,G,g){const o=BY[n],f=isFlag(n),st=status(n),note=G.note(n);
+  return `<div class="li"><button class="ib" data-act="say" data-n="${n}" aria-label="Hear ${esc(o.w)}">🔊</button><button class="rowbtn" data-act="cardone" data-n="${n}" data-kind="${g.kind}" data-k="${esc(g.k)}"><div class="w">${G.hl(n)}</div><div class="muted small">${note?esc(note)+' · ':''}${st==='mastered'?'✅ mastered':st==='learning'?'🟡 learning':'new'}</div></button><button class="ib ${f?'flagon':''}" data-act="flag" data-n="${n}" aria-pressed="${f}" aria-label="${f?'Unflag':'Flag'} ${esc(o.w)}">🚩</button></div>`}
 
 /* root quiz */
 function startRquiz(){
@@ -540,11 +647,19 @@ document.addEventListener('click',e=>{
     case'check':check(false);break;
     case'skip':check(true);break;
     case'nextq':nextQ();break;
-    case'quit':if(view.res.length&&!confirm('Quit this test? Your answers so far are kept.'))break;go(tab);break;
-    case'retry':if(view.mode==='unit')startTest(UNITS[view.li][view.ui],'unit',{li:view.li,ui:view.ui});else{const fl=shuffle(W.filter(o=>isFlag(o.n)).map(o=>o.n)).slice(0,15);fl.length?startTest(fl,'flag'):go('flag')}break;
+    case'quit':if(view.res.length&&!confirm('Quit this test? Your answers so far are kept.'))break;if(view.mode==='group')open({type:'group',g:view.g});else go(tab);break;
+    case'retry':if(view.mode==='group'){startTest(shuffle(groupInfo(view.g).ns).slice(0,10),'group',{g:view.g});break}if(view.mode==='unit')startTest(UNITS[view.li][view.ui],'unit',{li:view.li,ui:view.ui});else{const fl=shuffle(W.filter(o=>isFlag(o.n)).map(o=>o.n)).slice(0,15);fl.length?startTest(fl,'flag'):go('flag')}break;
     case'part':showPart(b.dataset.k);break;
+    case'gseg':gseg=b.dataset.k;render();break;
+    case'group':{if($('dlg').open)$('dlg').close();if(hasTTS)speechSynthesis.cancel();tab='roots';const g={kind:b.dataset.kind,k:b.dataset.k};gseg=g.kind==='root'?'roots':g.kind==='trap'?'traps':g.kind==='story'?'story':'lang';open({type:'group',g});break}
+    case'groupback':open({type:'group',g:view.g});break;
+    case'cardone':{const g={kind:b.dataset.kind,k:b.dataset.k},ns=groupInfo(g).ns;tab='roots';open({type:'learn',list:ns,i:Math.max(0,ns.indexOf(n)),from:'group',g});say(BY[n].w);break}
+    case'learngroup':{const ns=groupInfo(view.g).ns;open({type:'learn',list:ns,i:0,from:'group',g:view.g});say(BY[ns[0]].w);break}
+    case'testgroup':case'testgroupall':{const ns=shuffle(groupInfo(view.g).ns);startTest(a==='testgroup'?ns.slice(0,10):ns,'group',{g:view.g});break}
+    case'editstory':editStory(n);break;
+    case'savestory':case'delstory':{S.story=S.story||{};const t=a==='savestory'?$('storyTxt').value.trim():'';if(t)S.story[n]=t;else delete S.story[n];save();$('dlg').close();const y=window.scrollY;render();window.scrollTo(0,y);toast(t?'💭 Story saved':'Story removed');break}
     case'close':$('dlg').close();break;
-    case'rquiz':tab='roots';startRquiz();break;
+    case'rquiz':tab='roots';gseg='roots';startRquiz();break;
     case'rpick':{const q=view.qs[view.i];view.pick=b.dataset.k;const ok=view.pick===q.k;if(ok){view.score++;addXp(5);sfx.ok()}else sfx.bad();bumpStreak();save();render();setTimeout(()=>{const x=$('nextBtn');if(x)x.focus()},50);break}
     case'rnext':view.i++;view.pick=null;render();break;
     case'clearflags':if(confirm('Remove every flag?')){Object.values(S.w).forEach(s=>s.f=false);save();render()}break;
@@ -554,7 +669,7 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
-  if(!view)return;
+  if(!view||$('dlg').open)return;
   if(view.type==='test'&&e.key==='Enter'){e.preventDefault();view.done?nextQ():check(false)}
   else if(view.type==='learn'&&e.target.tagName!=='INPUT'){
     if(e.key==='ArrowRight'&&view.i<view.list.length-1){view.i++;render();say(BY[view.list[view.i]].w)}
