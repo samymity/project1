@@ -47,3 +47,32 @@ Topic: <PUT TOPIC HERE>
 - Code alone = a manual on a shelf
 - Code + computer + run = a robot awake and working
 - Same code, different computer = same manual, different robot body
+
+## Long prompt (with rules, copy-paste)
+
+```text
+Explain the topic below using my "Robot Analogy".
+
+Rules of the analogy:
+- A program = a robot I build to do a job.
+- Map every part of the topic to a robot part, in a table:
+  📜 Instructions (the code / logic)
+  🧰 Tools (libraries, dependencies)
+  🗣️ Interpreter (runtime: JVM, Node, Python)
+  🧠 Nervous system (operating system / platform)
+  🦾 Body (the machine or server it runs on)
+  ⚡ Switch on (how it starts / is deployed)
+  🎯 Its job (what work it does, for whom)
+  📒 Record book (logs, audit trail, who asked for what)
+- Then explain:
+  1. What problem this robot solves
+  2. What goes wrong without it (the "broken robot" story)
+  3. Why companies want this robot (scale, speed, accuracy, proof)
+  4. One-line summary I can say in a meeting or scrum
+- Use simple English, short sentences, and a real example from
+  enterprise Java / Spring Boot / AWS where possible.
+- Keep it to one phone screen.
+
+Topic: <PUT YOUR TOPIC HERE, e.g. "Kafka", "JWT token propagation",
+"Remotion video rendering", "Kubernetes">
+```
