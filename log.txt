@@ -1,0 +1,5 @@
+1. cf login -a <api> --sso
+2. OK, logged in
+3. cf target -o <org> -s <space>
+4. cf logs <app> --recent > /tmp/qa.log
+5. Recent lines returned
